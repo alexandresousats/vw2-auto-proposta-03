@@ -1,7 +1,9 @@
 import { useProposalStore } from '../store/proposalStore'
 import { useServices } from '../hooks/useServices'
 import ServiceCard from './ServiceCard'
+import { niceTitle } from '../lib/format'
 import ProposalForm from './ProposalForm'
+import SectionHeading, { Accent } from './ui/SectionHeading'
 import { MessageSquareText, Trash2, X } from 'lucide-react'
 
 export default function ProposalBuilder() {
@@ -15,38 +17,38 @@ export default function ProposalBuilder() {
   const count = selectedList.length
 
   return (
-    <section id="proposta" className="scroll-mt-20 bg-white py-24 sm:py-28">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-2xl text-center">
-          <span className="inline-flex rounded-full border border-black/10 bg-white px-3.5 py-1 text-[11px] font-semibold tracking-wider text-muted uppercase">
-            Monte sua proposta
-          </span>
-          <h2 className="mt-5 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-            Monte sua proposta{' '}
-            <span className="font-serif font-medium italic">personalizada</span>
-          </h2>
-          <p className="mt-4 text-muted">
-            Selecione os serviços, adicione observações e envie. Formalizamos e retornamos com a proposta completa.
-          </p>
-        </div>
+    <section id="proposta" className="scroll-mt-24 bg-night py-24 sm:py-32">
+      <div className="mx-auto max-w-[90rem] px-4 sm:px-6 lg:px-8">
+        <SectionHeading
+          index="06"
+          eyebrow="Monte sua proposta"
+          title={
+            <>
+              Seu plano de crescimento <Accent className="text-brand-gradient">em 2 minutos.</Accent>
+            </>
+          }
+          aside="Escolha os serviços, conte o seu objetivo e envie. Nosso time analisa e responde com a proposta completa."
+        />
 
-        <div className="mt-14 grid gap-8 lg:grid-cols-[1fr_320px]">
-          <div className="space-y-8">
-            <div>
-              <div className="mb-4 flex items-center justify-between gap-3">
-                <h3 className="text-base font-semibold text-ink">Selecione os serviços</h3>
+        <div className="mt-14 grid gap-6 lg:grid-cols-[1fr_340px]">
+          <div className="space-y-6">
+            <div className="rounded-[2rem] border border-edge bg-night-2/50 p-5 sm:p-7">
+              <div className="mb-5 flex items-center justify-between gap-3">
+                <h3 className="font-display text-lg font-semibold text-white">
+                  <span className="text-brand">1.</span> Selecione os serviços
+                </h3>
                 {count > 0 && (
                   <button
                     type="button"
                     onClick={clearSelection}
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-muted transition hover:text-red-600"
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-white/50 transition hover:text-red-400"
                   >
                     <Trash2 size={14} />
                     Limpar
                   </button>
                 )}
               </div>
-              <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+              <div className="grid gap-3 sm:grid-cols-2">
                 {services.map((service, index) => (
                   <ServiceCard
                     key={service.id}
@@ -60,23 +62,29 @@ export default function ProposalBuilder() {
             </div>
 
             {count > 0 && (
-              <div className="rounded-3xl border border-line bg-surface p-5 sm:p-6">
-                <div className="mb-4 flex items-center gap-2">
-                  <MessageSquareText size={18} className="text-ink" />
-                  <h3 className="text-base font-semibold text-ink">Observações por serviço</h3>
+              <div className="rounded-[2rem] border border-edge bg-night-2/50 p-5 sm:p-7">
+                <div className="mb-5 flex items-center gap-2">
+                  <MessageSquareText size={18} className="text-brand" />
+                  <h3 className="font-display text-lg font-semibold text-white">
+                    Conte o que espera de cada serviço
+                  </h3>
                 </div>
                 <div className="space-y-4">
                   {selectedList.map((service) => (
                     <div key={service.id}>
-                      <label className="mb-1.5 block text-xs font-semibold tracking-wide text-muted uppercase">
-                        {service.title}
+                      <label
+                        htmlFor={`notes-${service.id}`}
+                        className="mb-1.5 block text-xs font-medium tracking-wide text-white/50 uppercase"
+                      >
+                        {niceTitle(service.title)}
                       </label>
                       <textarea
+                        id={`notes-${service.id}`}
                         rows={2}
                         value={selectedServices[service.id]?.notes || ''}
                         onChange={(e) => setServiceNotes(service.id, e.target.value)}
-                        placeholder="Detalhes, objetivos ou prioridades..."
-                        className="w-full resize-none rounded-2xl border border-line bg-white px-3.5 py-2.5 text-sm outline-none transition focus:border-ink focus:ring-2 focus:ring-ink/10"
+                        placeholder="Objetivo, prazo ou prioridade (opcional)"
+                        className="w-full resize-none rounded-2xl border border-edge bg-night px-4 py-3 text-sm text-white outline-none transition placeholder:text-white/30 focus:border-brand focus:ring-2 focus:ring-brand/30"
                       />
                     </div>
                   ))}
@@ -87,32 +95,30 @@ export default function ProposalBuilder() {
             <ProposalForm />
           </div>
 
-          <aside className="lg:sticky lg:top-8 lg:self-start">
-            <div className="rounded-3xl border border-line bg-surface p-5">
+          <aside className="lg:sticky lg:top-28 lg:self-start">
+            <div className="rounded-[2rem] border border-edge bg-night-2 p-6">
               <div className="flex items-center justify-between">
-                <h3 className="font-bold text-ink">Resumo</h3>
-                <span className="inline-flex h-7 min-w-7 items-center justify-center rounded-full bg-ink px-2 text-xs font-bold text-white">
+                <h3 className="font-display text-lg font-semibold text-white">Sua proposta</h3>
+                <span className="inline-flex h-7 min-w-7 items-center justify-center rounded-full bg-brand-gradient px-2 text-xs font-bold text-white">
                   {count}
                 </span>
               </div>
 
               {count === 0 ? (
-                <p className="mt-4 text-sm text-muted">
-                  Nenhum serviço selecionado. Clique nos cards para começar.
+                <p className="mt-4 text-sm leading-relaxed text-white/50">
+                  Nenhum serviço ainda. Escolha ao lado o que sua marca precisa agora.
                 </p>
               ) : (
-                <ul className="mt-4 max-h-[420px] space-y-2 overflow-y-auto scrollbar-thin pr-1">
+                <ul className="mt-5 max-h-[420px] space-y-2 overflow-y-auto pr-1">
                   {selectedList.map((service) => (
                     <li
                       key={service.id}
-                      className="flex items-start justify-between gap-2 rounded-2xl border border-line bg-white px-3 py-2.5"
+                      className="flex items-start justify-between gap-2 rounded-2xl border border-edge bg-night px-3.5 py-3"
                     >
                       <div className="min-w-0">
-                        <p className="text-xs font-semibold leading-snug text-ink uppercase">
-                          {service.title}
-                        </p>
+                        <p className="text-sm leading-snug font-medium text-white">{niceTitle(service.title)}</p>
                         {selectedServices[service.id]?.notes && (
-                          <p className="mt-1 truncate text-xs text-muted">
+                          <p className="mt-1 truncate text-xs text-white/45">
                             {selectedServices[service.id].notes}
                           </p>
                         )}
@@ -120,7 +126,7 @@ export default function ProposalBuilder() {
                       <button
                         type="button"
                         onClick={() => toggleService(service.id)}
-                        className="mt-0.5 shrink-0 rounded-full p-1 text-muted transition hover:bg-red-50 hover:text-red-500"
+                        className="mt-0.5 shrink-0 rounded-full p-1 text-white/40 transition hover:bg-red-500/10 hover:text-red-400"
                         aria-label={`Remover ${service.title}`}
                       >
                         <X size={14} />
@@ -138,13 +144,13 @@ export default function ProposalBuilder() {
                     .querySelector('#proposal-form')
                     ?.scrollIntoView({ behavior: 'smooth', block: 'center' })
                 }
-                className={`btn-h mt-5 inline-flex w-full items-center justify-center rounded-full text-sm font-semibold transition ${
+                className={`btn-h mt-6 inline-flex w-full items-center justify-center rounded-full text-sm font-semibold transition ${
                   count > 0
-                    ? 'bg-ink text-white hover:bg-ink-soft'
-                    : 'cursor-not-allowed bg-line text-muted-light'
+                    ? 'bg-brand-gradient text-white hover:brightness-110'
+                    : 'cursor-not-allowed bg-white/5 text-white/30'
                 }`}
               >
-                {count > 0 ? 'Finalizar e solicitar' : 'Selecione serviços'}
+                {count > 0 ? 'Continuar para meus dados' : 'Selecione um serviço'}
               </button>
             </div>
           </aside>

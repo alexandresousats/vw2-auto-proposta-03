@@ -16,5 +16,7 @@ class DatabaseSeeder extends Seeder
                 ['name' => 'Admin', 'password' => env('ADMIN_PASSWORD')],
             );
         }
+
+        $this->call(DemoProjectsSeeder::class);
     }
 }

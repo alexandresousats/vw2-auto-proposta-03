@@ -3,54 +3,40 @@ import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
 import { cases as fallbackCases } from '../data/cases'
 import { cms } from '../lib/cms'
+import SectionHeading, { Accent } from './ui/SectionHeading'
 
 const AUTO_MS = 4500
 const GAP = 20
 
 function CaseCard({ item }) {
-  const initials = item.client
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((w) => w[0])
-    .join('')
-    .toUpperCase()
-
   return (
-    <article className="grid h-full min-h-[22rem] overflow-hidden rounded-[10px] border border-line bg-surface shadow-[0_12px_40px_-16px_rgba(15,15,15,0.12)] sm:min-h-[26rem] md:min-h-[28rem] md:grid-cols-[minmax(10rem,24%)_1fr]">
-      <div className="flex flex-col justify-between p-4 sm:p-5 lg:p-6">
-        <div className="flex items-start justify-between gap-3">
-          <div className="min-w-0">
-            <p className="truncate font-semibold text-ink">{item.client}</p>
-            <p className="mt-0.5 text-xs text-muted">{item.sector}</p>
-          </div>
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink text-[10px] font-bold tracking-wide text-white">
-            {initials}
-          </div>
+    <article className="grid h-full min-h-[24rem] overflow-hidden rounded-[2rem] border border-edge bg-night-2 md:min-h-[28rem] md:grid-cols-[minmax(15rem,38%)_1fr]">
+      <div className="flex flex-col justify-between gap-8 p-6 sm:p-8">
+        <div>
+          <p className="text-xs font-medium tracking-[0.18em] text-white/40 uppercase">{item.sector}</p>
+          <p className="font-display mt-2 text-xl font-semibold tracking-tight text-white">{item.client}</p>
         </div>
 
-        <div className="py-6 sm:py-8">
-          <p className="font-serif text-4xl font-medium italic leading-none text-ink sm:text-5xl">
+        <div>
+          <p className="font-display text-6xl leading-none font-semibold tracking-[-0.04em] text-brand-gradient sm:text-7xl">
             {item.result}
           </p>
-          <p className="mt-2 text-sm font-medium text-muted">{item.resultLabel}</p>
+          <p className="mt-3 text-base text-white/60">{item.resultLabel}</p>
         </div>
 
         {item.metrics?.length > 0 ? (
-          <div className="space-y-2.5 border-t border-line pt-4">
+          <dl className="grid grid-cols-3 gap-3 border-t border-edge pt-5">
             {item.metrics.map((m) => (
-              <div key={m.label} className="min-w-0">
-                <p className="text-sm font-bold text-ink">{m.value}</p>
-                <p className="mt-0.5 text-[10px] leading-tight tracking-wide text-muted uppercase">
-                  {m.label}
-                </p>
+              <div key={m.label} className="flex min-w-0 flex-col-reverse">
+                <dt className="mt-0.5 text-[11px] leading-tight text-white/40">{m.label}</dt>
+                <dd className="font-display text-lg font-semibold text-white">{m.value}</dd>
               </div>
             ))}
-          </div>
+          </dl>
         ) : null}
       </div>
 
-      <div className="relative min-h-[12rem] bg-black/5 md:min-h-0">
+      <div className="relative min-h-[14rem] bg-night-3 md:min-h-0">
         {item.image ? (
           <img
             src={item.image}
@@ -58,11 +44,8 @@ function CaseCard({ item }) {
             loading="lazy"
             className="absolute inset-0 h-full w-full object-cover"
           />
-        ) : (
-          <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-zinc-100 to-zinc-200 text-sm text-muted">
-            Sem imagem
-          </div>
-        )}
+        ) : null}
+        <div className="absolute inset-0 bg-gradient-to-r from-night-2/40 to-transparent" />
       </div>
     </article>
   )
@@ -148,25 +131,25 @@ export default function Cases() {
   }
 
   return (
-    <section id="cases" className="scroll-mt-20 overflow-hidden bg-white py-24 sm:py-28">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-2xl text-center">
-          <span className="inline-flex rounded-full border border-black/10 bg-white px-3.5 py-1 text-[11px] font-semibold tracking-wider text-muted uppercase">
-            Cases de sucesso
-          </span>
-          <h2 className="mt-5 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-            Resultados que falam por si
-          </h2>
-          <p className="mt-4 text-muted">
-            Marcas que confiaram na Nexo e aceleraram o crescimento com estratégia digital.
-          </p>
-          <Link
-            to="/cases"
-            className="mt-5 inline-block text-sm font-semibold text-ink underline underline-offset-4 decoration-ink/30 transition hover:decoration-ink"
-          >
-            Ver todos os cases
-          </Link>
-        </div>
+    <section id="cases" className="scroll-mt-24 overflow-hidden bg-night py-24 sm:py-32">
+      <div className="mx-auto max-w-[90rem] px-4 sm:px-6 lg:px-8">
+        <SectionHeading
+          index="03"
+          eyebrow="Resultados"
+          title={
+            <>
+              Números que <Accent className="text-brand-gradient">pagam o investimento.</Accent>
+            </>
+          }
+          aside={
+            <>
+              Medimos sucesso em clientes e faturamento, não em curtidas.{' '}
+              <Link to="/cases" className="text-white underline decoration-white/30 underline-offset-4 transition hover:decoration-white">
+                Ver todos os cases
+              </Link>
+            </>
+          }
+        />
       </div>
 
       <div
@@ -217,7 +200,7 @@ export default function Cases() {
                 aria-current={i === realIndex}
                 onClick={() => goTo(i)}
                 className={`h-1.5 rounded-full transition-all ${
-                  i === realIndex ? 'w-7 bg-ink' : 'w-1.5 bg-ink/20 hover:bg-ink/40'
+                  i === realIndex ? 'w-8 bg-brand-gradient' : 'w-1.5 bg-white/20 hover:bg-white/40'
                 }`}
               />
             ))}

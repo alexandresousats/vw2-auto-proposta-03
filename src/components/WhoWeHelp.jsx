@@ -1,33 +1,34 @@
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
-import { Rocket, Briefcase, GraduationCap, HeartPulse } from 'lucide-react'
+import { Stethoscope, Store, Building2, Rocket } from 'lucide-react'
 import { cms } from '../lib/cms'
 import { resolveIcon } from '../lib/icons'
+import SectionHeading, { Accent } from './ui/SectionHeading'
 
 const fallbackAudiences = [
   {
+    icon: Stethoscope,
+    title: 'Saúde e estética',
+    description:
+      'Clínicas e profissionais que querem agenda cheia de pacientes particulares, com comunicação ética e dentro das regras do conselho.',
+  },
+  {
+    icon: Store,
+    title: 'Varejo e marcas próprias',
+    description:
+      'Lojas e marcas que precisam vender mais no digital, com conteúdo que dá desejo e campanhas que convertem.',
+  },
+  {
+    icon: Building2,
+    title: 'Serviços e imobiliário',
+    description:
+      'Negócios de ticket alto que dependem de contatos qualificados e de um comercial que responde rápido.',
+  },
+  {
     icon: Rocket,
-    title: 'Startups SaaS',
+    title: 'Empresas em expansão',
     description:
-      'Aceleramos aquisição e retenção com funis digitais, posicionamento e ciclos de crescimento mensuráveis.',
-  },
-  {
-    icon: Briefcase,
-    title: 'Agências Digitais',
-    description:
-      'Parceiro estratégico para escalar entrega, identidade de marca e performance sem perder qualidade criativa.',
-  },
-  {
-    icon: GraduationCap,
-    title: 'Coaches e Consultores',
-    description:
-      'Presença digital que comunica autoridade e converte audiência em clientes de alto valor.',
-  },
-  {
-    icon: HeartPulse,
-    title: 'Saúde e Bem-estar',
-    description:
-      'Marcas de saúde e bem-estar com conteúdo, mídia local e jornadas de atendimento humanizadas.',
+      'Quem já vende bem e quer escalar com processo: marca consistente, mídia previsível e CRM organizado.',
   },
 ]
 
@@ -38,12 +39,7 @@ export default function WhoWeHelp() {
     let active = true
     cms.getAudiences().then((remote) => {
       if (active && remote?.length) {
-        setAudiences(
-          remote.map((a) => ({
-            ...a,
-            icon: resolveIcon(a.icon, Rocket),
-          })),
-        )
+        setAudiences(remote.map((a) => ({ ...a, icon: resolveIcon(a.icon, Rocket) })))
       }
     })
     return () => {
@@ -52,52 +48,44 @@ export default function WhoWeHelp() {
   }, [])
 
   return (
-    <section id="quem-ajudamos" className="relative scroll-mt-20 overflow-hidden bg-white py-24 sm:py-28">
-      <div aria-hidden className="mesh-glow pointer-events-none absolute inset-0" />
+    <section id="quem-ajudamos" className="scroll-mt-24 bg-night py-24 sm:py-32">
+      <div className="mx-auto max-w-[90rem] px-4 sm:px-6 lg:px-8">
+        <SectionHeading
+          index="02"
+          eyebrow="Para quem"
+          title={
+            <>
+              Feito para negócios que <Accent className="text-brand-gradient">querem escalar.</Accent>
+            </>
+          }
+          aside="Não fazemos post bonito por fazer. Cada peça tem um papel no caminho até a venda."
+        />
 
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-2xl text-center">
-          <span className="inline-flex rounded-full border border-black/10 bg-white px-3.5 py-1 text-[11px] font-semibold tracking-wider text-muted uppercase">
-            Quem ajudamos
-          </span>
-          <h2 className="mt-5 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-            Impulsionamos ideias ousadas nesses setores.
-          </h2>
-        </div>
-
-        <div className="relative mt-14">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute top-1/2 left-1/2 h-[280px] w-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-70 blur-3xl"
-            style={{
-              background:
-                'radial-gradient(ellipse at center, rgba(147,197,253,0.55), rgba(196,181,253,0.35), transparent 70%)',
-            }}
-          />
-
-          <div className="relative grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {audiences.map((item, index) => {
-              const Icon = item.icon
-              return (
-                <motion.article
-                  key={item.id || item.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-40px' }}
-                  transition={{ duration: 0.4, delay: index * 0.08 }}
-                  className="card-soft rounded-3xl p-6"
-                >
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-ink text-white">
-                    <Icon size={18} strokeWidth={1.75} />
+        <div className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-edge bg-edge sm:grid-cols-2 lg:grid-cols-4">
+          {audiences.map((item, index) => {
+            const Icon = item.icon
+            return (
+              <motion.article
+                key={item.id || item.title}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ duration: 0.45, delay: index * 0.08 }}
+                className="group flex flex-col bg-night p-7 transition-colors hover:bg-night-2 sm:p-8"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-edge text-brand transition group-hover:bg-brand-gradient group-hover:text-white">
+                    <Icon size={20} strokeWidth={1.75} />
                   </span>
-                  <h3 className="mt-5 text-base font-bold text-ink">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">
-                    {item.description}
-                  </p>
-                </motion.article>
-              )
-            })}
-          </div>
+                  <span className="font-display text-sm text-white/30">0{index + 1}</span>
+                </div>
+                <h3 className="font-display mt-10 text-xl font-semibold tracking-tight text-white">
+                  {item.title}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-white/55">{item.description}</p>
+              </motion.article>
+            )
+          })}
         </div>
       </div>
     </section>

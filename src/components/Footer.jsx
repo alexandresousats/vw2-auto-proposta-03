@@ -1,66 +1,73 @@
 import { Link } from 'react-router-dom'
-import { Mail, Phone, Share2, Globe } from 'lucide-react'
+import { ArrowUpRight, Mail, Phone } from 'lucide-react'
 import Logo from './Logo'
+
+const nav = [
+  { to: '/#projetos', label: 'Portfólio' },
+  { to: '/#servicos', label: 'Serviços' },
+  { to: '/#cases', label: 'Resultados' },
+  { to: '/#como-funciona', label: 'Método' },
+  { to: '/projetos', label: 'Todos os projetos' },
+  { to: '/cases', label: 'Todos os cases' },
+]
 
 export default function Footer() {
   return (
-    <footer className="border-t border-line bg-white">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="sm:col-span-2 lg:col-span-1">
-            <Logo />
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">
-              Estratégia de design criativo para marcas que querem crescer com intenção e resultado.
+    <footer className="border-t border-edge bg-night text-white">
+      <div className="mx-auto max-w-[90rem] px-4 pt-16 pb-8 sm:px-6 lg:px-8">
+        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr]">
+          <div>
+            <Logo invert size="lg" />
+            <p className="mt-6 max-w-sm text-base leading-relaxed text-white/55">
+              Agência de crescimento. Marca, conteúdo e tráfego trabalhando juntos para trazer
+              clientes para o seu negócio.
             </p>
+            <Link
+              to="/#proposta"
+              className="btn-h mt-7 inline-flex items-center gap-1.5 rounded-full bg-brand-gradient px-5 text-sm font-semibold text-white transition hover:brightness-110"
+            >
+              Montar proposta
+              <ArrowUpRight size={16} />
+            </Link>
           </div>
 
           <div>
-            <p className="text-sm font-semibold text-ink">Navegação</p>
-            <ul className="mt-3 space-y-2 text-sm text-muted">
-              <li><Link to="/#quem-ajudamos" className="hover:text-ink">Quem ajudamos</Link></li>
-              <li><Link to="/projetos" className="hover:text-ink">Projetos</Link></li>
-              <li><Link to="/#servicos" className="hover:text-ink">Serviços</Link></li>
-              <li><Link to="/cases" className="hover:text-ink">Cases</Link></li>
-              <li><Link to="/#proposta" className="hover:text-ink">Proposta</Link></li>
+            <p className="text-xs font-medium tracking-[0.18em] text-white/40 uppercase">Navegação</p>
+            <ul className="mt-5 space-y-3 text-sm">
+              {nav.map((item) => (
+                <li key={item.to}>
+                  <Link to={item.to} className="text-white/70 transition hover:text-white">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
           <div>
-            <p className="text-sm font-semibold text-ink">Contato</p>
-            <ul className="mt-3 space-y-2 text-sm text-muted">
-              <li className="flex items-center gap-2">
-                <Mail size={14} />
-                contato@nexostudio.com
+            <p className="text-xs font-medium tracking-[0.18em] text-white/40 uppercase">Contato</p>
+            <ul className="mt-5 space-y-3 text-sm text-white/70">
+              <li className="flex items-center gap-2.5">
+                <Mail size={15} className="text-white/40" />
+                contato@vw2digital.com.br
               </li>
-              <li className="flex items-center gap-2">
-                <Phone size={14} />
+              <li className="flex items-center gap-2.5">
+                <Phone size={15} className="text-white/40" />
                 (11) 4000-0000
               </li>
             </ul>
-          </div>
-
-          <div>
-            <p className="text-sm font-semibold text-ink">Redes</p>
-            <div className="mt-3 flex gap-2">
-              <a href="#" className="flex h-10 w-10 items-center justify-center rounded-full border border-line text-muted transition hover:border-ink hover:text-ink" aria-label="Redes sociais">
-                <Share2 size={16} />
-              </a>
-              <a href="#" className="flex h-10 w-10 items-center justify-center rounded-full border border-line text-muted transition hover:border-ink hover:text-ink" aria-label="Site">
-                <Globe size={16} />
-              </a>
-            </div>
             <a
               href={`${import.meta.env.VITE_API_URL || 'http://localhost:8000'}/admin`}
-              className="mt-4 inline-block text-sm font-medium text-ink hover:underline"
+              className="mt-6 inline-block text-sm text-white/40 transition hover:text-white"
             >
               Acessar CMS →
             </a>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-line pt-6 text-xs text-muted sm:flex-row">
-          <p>© {new Date().getFullYear()} Nexo Studio. Todos os direitos reservados.</p>
-          <p className="font-serif italic">Estratégia de design criativo.</p>
+        <div className="mt-16 flex flex-col gap-3 border-t border-edge pt-6 text-xs text-white/40 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} VW2 Digital. Todos os direitos reservados.</p>
+          <p className="font-serif text-sm italic">Crescimento que dá pra medir.</p>
         </div>
       </div>
     </footer>

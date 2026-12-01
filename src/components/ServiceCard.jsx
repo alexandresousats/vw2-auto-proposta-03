@@ -1,14 +1,11 @@
-import { Check } from 'lucide-react'
+import { Check, Plus } from 'lucide-react'
 import { motion } from 'framer-motion'
 
-export default function ServiceCard({
-  service,
-  selected,
-  onToggle,
-  index = 0,
-  variant = 'card',
-}) {
+import { niceTitle } from '../lib/format'
+
+export default function ServiceCard({ service, selected, onToggle, index = 0, variant = 'card' }) {
   const Icon = service.icon
+  const title = niceTitle(service.title)
 
   if (variant === 'list') {
     return (
@@ -17,50 +14,40 @@ export default function ServiceCard({
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-20px' }}
         transition={{ duration: 0.3, delay: Math.min(index * 0.03, 0.3) }}
-        className="border-b border-line"
+        className="border-b border-edge"
       >
         <button
           type="button"
           onClick={onToggle}
           aria-pressed={selected}
-          className={`group flex w-full items-start gap-3.5 rounded-2xl px-3 py-5 text-left transition-colors duration-200 sm:gap-4 sm:px-4 sm:py-5 ${
-            selected ? 'bg-ink text-white' : 'text-ink hover:bg-white/60'
-          }`}
+          className="group grid w-full grid-cols-[2.5rem_1fr_auto] items-start gap-4 py-6 text-left sm:grid-cols-[3.5rem_1fr_auto] sm:gap-6"
         >
-          <span
-            className={`mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-transform duration-300 group-hover:scale-105 ${
-              selected ? 'bg-white text-ink' : 'bg-ink text-white'
-            }`}
-          >
-            <Icon size={18} strokeWidth={1.75} />
+          <span className="font-display pt-1 text-sm text-white/30">
+            {String(index + 1).padStart(2, '0')}
           </span>
-
-          <div className="min-w-0 flex-1">
-            <div className="flex items-start justify-between gap-3">
-              <h3
-                className={`text-sm font-bold tracking-wide uppercase leading-snug ${
-                  selected ? 'text-white' : 'text-ink'
-                }`}
-              >
-                {service.title}
-              </h3>
-              {selected && (
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white text-ink">
-                  <Check size={12} strokeWidth={3} />
-                </span>
-              )}
-            </div>
-            <p className={`mt-1 text-sm leading-relaxed ${selected ? 'text-white/65' : 'text-muted'}`}>
-              {service.description}
-            </p>
-            <span
-              className={`mt-2.5 inline-block text-[11px] font-semibold tracking-wider uppercase ${
-                selected ? 'text-white/70' : 'text-muted-light group-hover:text-ink'
+          <div className="min-w-0">
+            <h3
+              className={`font-display text-xl font-semibold tracking-tight transition sm:text-2xl ${
+                selected ? 'text-brand' : 'text-white group-hover:text-brand'
               }`}
             >
-              {selected ? 'Adicionado' : 'Clique para adicionar'}
-            </span>
+              {title}
+            </h3>
+            <p className="mt-2 max-w-md text-sm leading-relaxed text-white/50">
+              {service.description}
+            </p>
           </div>
+          <span
+            className={`mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition ${
+              selected
+                ? 'border-brand bg-brand-gradient text-white'
+                : 'border-edge text-white/60 group-hover:border-brand group-hover:text-brand'
+            }`}
+            aria-hidden
+          >
+            {selected ? <Check size={16} strokeWidth={2.5} /> : <Plus size={16} />}
+          </span>
+          <span className="sr-only">{selected ? 'Adicionado à proposta' : 'Adicionar à proposta'}</span>
         </button>
       </motion.li>
     )
@@ -69,38 +56,37 @@ export default function ServiceCard({
   return (
     <motion.button
       type="button"
-      initial={{ opacity: 0, y: 16 }}
+      initial={{ opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-20px' }}
-      transition={{ duration: 0.35, delay: Math.min(index * 0.04, 0.35) }}
+      transition={{ duration: 0.3, delay: Math.min(index * 0.03, 0.3) }}
       onClick={onToggle}
       aria-pressed={selected}
-      className={`group relative flex h-full w-full flex-col items-start justify-between rounded-3xl border p-5 text-left transition-all duration-300 sm:p-6 ${
+      className={`group flex w-full items-center gap-3 rounded-2xl border p-4 text-left transition ${
         selected
-          ? 'border-ink bg-ink text-white shadow-xl shadow-black/15 -translate-y-1'
-          : 'card-soft text-ink hover:-translate-y-1 hover:shadow-lg hover:shadow-indigo-500/10'
+          ? 'border-brand bg-brand/10'
+          : 'border-edge bg-night-2 hover:border-white/25'
       }`}
     >
-      {selected && (
-        <span className="absolute top-4 right-4 flex h-6 w-6 items-center justify-center rounded-full bg-white text-ink">
-          <Check size={14} strokeWidth={3} />
+      {Icon && (
+        <span
+          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition ${
+            selected ? 'bg-brand-gradient text-white' : 'bg-white/5 text-white/70'
+          }`}
+        >
+          <Icon size={18} strokeWidth={1.75} />
         </span>
       )}
-
-      <h3
-        className={`pr-8 text-sm font-bold tracking-wide uppercase leading-snug ${
-          selected ? 'text-white' : 'text-ink'
-        }`}
-      >
-        {service.title}
-      </h3>
-
+      <span className={`min-w-0 flex-1 text-sm font-medium ${selected ? 'text-white' : 'text-white/80'}`}>
+        {title}
+      </span>
       <span
-        className={`mt-4 text-[11px] font-semibold tracking-wider uppercase ${
-          selected ? 'text-white/70' : 'text-muted-light group-hover:text-ink'
+        className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border transition ${
+          selected ? 'border-brand bg-brand-gradient text-white' : 'border-edge text-white/40'
         }`}
+        aria-hidden
       >
-        {selected ? 'Adicionado' : 'Clique para adicionar'}
+        {selected ? <Check size={13} strokeWidth={3} /> : <Plus size={13} />}
       </span>
     </motion.button>
   )

@@ -35,9 +35,9 @@ export default function ProjectDetail() {
   }, [slug])
 
   return (
-    <div className="min-h-screen bg-black text-white">
-      <main className="pt-28 pb-20 sm:pt-32 sm:pb-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-night text-white">
+      <main className="pt-32 pb-20 sm:pt-40 sm:pb-24">
+        <div className="mx-auto max-w-[90rem] px-4 sm:px-6 lg:px-8">
           <Link
             to="/projetos"
             className="inline-flex items-center gap-2 text-sm text-white/50 transition hover:text-white"
@@ -194,9 +194,7 @@ export default function ProjectDetail() {
           )}
         </div>
       </main>
-      <div className="bg-white text-ink">
-        <Footer />
-      </div>
+      <Footer />
     </div>
   )
 }

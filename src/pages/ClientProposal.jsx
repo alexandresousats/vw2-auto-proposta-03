@@ -141,7 +141,7 @@ export default function ClientProposal() {
               </span>
               <h1 className="mt-4 text-2xl font-bold text-ink">Proposta protegida</h1>
               <p className="mt-2 text-sm text-muted">
-                Digite a senha enviada pela Nexo Studio para visualizar sua proposta.
+                Digite a senha enviada pela VW2 Digital para visualizar sua proposta.
               </p>
             </div>
 
@@ -190,7 +190,7 @@ export default function ClientProposal() {
             {proposal.contentBlocks?.length > 0 && (
               <div className="mt-8 rounded-3xl border border-line bg-surface p-6">
                 <p className="text-xs font-semibold tracking-wide text-muted uppercase">
-                  Mensagem da Nexo Studio
+                  Mensagem da VW2 Digital
                 </p>
                 <div className="mt-3">
                   <PageBlocks

@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
+import { ArrowUpRight } from 'lucide-react'
 import Footer from '../components/Footer'
+import PortfolioGrid from '../components/PortfolioGrid'
+import { Accent } from '../components/ui/SectionHeading'
 import { projects as fallbackProjects } from '../data/projects'
 import { cms } from '../lib/cms'
 
@@ -23,72 +25,41 @@ export default function ProjectsPage() {
   }, [])
 
   return (
-    <div className="min-h-screen bg-black">
-      <main className="pt-28 pb-20 sm:pt-32 sm:pb-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <p className="text-[11px] font-semibold tracking-wider text-white/45 uppercase">
-              Portfólio
-            </p>
-            <h1 className="mt-3 text-4xl font-bold tracking-tight text-white sm:text-5xl">
-              Projetos
+    <div className="min-h-screen bg-night">
+      <main className="pt-36 pb-24 sm:pt-44 sm:pb-32">
+        <div className="mx-auto max-w-[90rem] px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl">
+            <p className="text-xs font-medium tracking-[0.18em] text-white/50 uppercase">Portfólio</p>
+            <h1 className="font-display mt-5 text-5xl leading-[0.92] font-semibold tracking-[-0.04em] text-white sm:text-7xl">
+              Projetos que <Accent className="text-brand-gradient">movem marcas.</Accent>
             </h1>
-            <p className="mt-4 text-base text-white/55">
-              Seleção de trabalhos em marca, embalagem, digital e direção de arte.
+            <p className="mt-6 max-w-xl text-lg text-white/55">
+              Identidade, conteúdo, sites e campanhas. Filtre por tipo de trabalho e veja como
+              cada projeto foi pensado para vender.
             </p>
           </div>
 
-          {loading && (
-            <p className="mt-10 text-sm text-white/40">Carregando projetos...</p>
-          )}
+          {loading && <p className="mt-10 text-sm text-white/40">Carregando projetos...</p>}
 
-          <div className="mt-14 columns-1 gap-5 sm:columns-2 lg:columns-3">
-            {projects.map((project, index) => (
-              <motion.article
-                key={project.id}
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: Math.min(index * 0.04, 0.35) }}
-                className="mb-5 break-inside-avoid"
-              >
-                <Link to={`/projetos/${project.slug || project.id}`} className="group block">
-                  <div
-                    className={`overflow-hidden rounded-xl bg-white/5 ${
-                      project.tall ? 'aspect-[3/4]' : 'aspect-[4/3]'
-                    }`}
-                  >
-                    <img
-                      src={project.image}
-                      alt={project.name}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
-                    />
-                  </div>
-                  <h2 className="mt-3 text-base font-semibold text-white">{project.name}</h2>
-                  <p className="mt-0.5 text-sm text-white/45">{project.category}</p>
-                  {project.description && (
-                    <p className="mt-2 text-sm leading-relaxed text-white/40">
-                      {project.description}
-                    </p>
-                  )}
-                </Link>
-              </motion.article>
-            ))}
+          <div className="mt-14">
+            <PortfolioGrid projects={projects} />
           </div>
 
-          <div className="mt-16 text-center">
+          <div className="mt-20 flex flex-col items-center gap-5 rounded-[2rem] border border-edge bg-night-2 px-6 py-14 text-center">
+            <h2 className="font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+              Quer um projeto assim <Accent className="text-brand-gradient">para sua marca?</Accent>
+            </h2>
             <Link
               to="/#proposta"
-              className="btn-h inline-flex items-center rounded-full bg-white px-6 text-sm font-semibold text-ink"
+              className="btn-h inline-flex items-center gap-1.5 rounded-full bg-brand-gradient px-6 text-sm font-semibold text-white transition hover:brightness-110"
             >
-              Quero um projeto assim
+              Montar minha proposta
+              <ArrowUpRight size={16} />
             </Link>
           </div>
         </div>
       </main>
-      <div className="bg-white">
-        <Footer />
-      </div>
+      <Footer />
     </div>
   )
 }

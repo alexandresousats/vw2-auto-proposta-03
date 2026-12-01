@@ -17,11 +17,11 @@ import { cms } from '../lib/cms'
 
 const DEFAULT_MODULES = [
   'trustBar',
+  'selectedProjects',
   'video',
   'whoWeHelp',
-  'selectedProjects',
-  'services',
   'cases',
+  'services',
   'howItWorks',
   'proposal',
   'testimonials',
@@ -57,7 +57,7 @@ function Module({ name }) {
 
 function ContentIsland({ children }) {
   return (
-    <section className="bg-white py-12 sm:py-16">
+    <section className="bg-night py-12 sm:py-16">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">{children}</div>
     </section>
   )
@@ -92,7 +92,7 @@ export default function Home() {
     if (!contentChunk.length) return
     nodes.push(
       <ContentIsland key={`content-${nodes.length}`}>
-        <PageBlocks blocks={[...contentChunk]} apiUrl={cms.apiUrl} />
+        <PageBlocks blocks={[...contentChunk]} variant="dark" apiUrl={cms.apiUrl} />
       </ContentIsland>,
     )
     contentChunk.length = 0
@@ -109,11 +109,11 @@ export default function Home() {
   flushContent()
 
   return (
-    <>
+    <div className="bg-night text-white">
       <Hero />
       {nodes}
       <Footer />
       <StickyBar />
-    </>
+    </div>
   )
 }

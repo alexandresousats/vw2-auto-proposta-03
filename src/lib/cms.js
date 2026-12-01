@@ -1,5 +1,5 @@
 /**
- * Cliente da API do Nexo CMS (Laravel).
+ * Cliente da API do CMS da VW2 Digital (Laravel).
  * A API já entrega os dados no formato usado pelos componentes:
  * camelCase, URLs de imagem absolutas e blocos com `blockType`.
  */
