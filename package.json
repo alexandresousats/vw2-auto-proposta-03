@@ -9,7 +9,8 @@
     "build": "vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "build:cms": "npm run build --prefix cms-laravel"
+    "build:cms": "npm run build --prefix cms-laravel",
+    "package:hostinger": "bash scripts/package-hostinger.sh"
   },
   "dependencies": {
     "framer-motion": "^12.43.0",

@@ -6,4 +6,7 @@ return [
 
     // Senha que o cliente digita para abrir a proposta.
     'proposal_password' => env('PROPOSAL_ACCESS_PASSWORD', 'nexo2026'),
+
+    // Token da rota /deploy/{token} (hospedagem sem SSH). Vazio = rota desligada.
+    'deploy_token' => env('DEPLOY_TOKEN'),
 ];
