@@ -36,7 +36,7 @@ export default function StickyBar() {
             onClick={() =>
               document.querySelector('#proposta')?.scrollIntoView({ behavior: 'smooth' })
             }
-            className="btn-h flex w-full items-center justify-center gap-2 rounded-full bg-ink text-sm font-semibold text-white shadow-xl shadow-black/20"
+            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-brand-gradient text-sm font-semibold text-white shadow-xl shadow-black/40"
           >
             <FileText size={16} />
             {count} serviço{count > 1 ? 's' : ''} — Ver proposta

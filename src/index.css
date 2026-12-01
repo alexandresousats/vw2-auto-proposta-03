@@ -2,7 +2,8 @@
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-display: "Inter Tight", "Inter", ui-sans-serif, system-ui, sans-serif;
   --color-ink: #0a0a0a;
   --color-ink-soft: #1a1a1a;
   --color-muted: #6b7280;
@@ -14,10 +15,36 @@
   --color-accent-purple: #8b5cf6;
   --color-accent-magenta: #c084fc;
   --color-available: #22c55e;
+
+  /* Redesign VW2 — tema escuro editorial */
+  --color-night: #09090b;
+  --color-night-2: #111113;
+  --color-night-3: #19191c;
+  --color-edge: rgb(255 255 255 / 0.1);
+  --color-brand: #a78bfa;
+  --color-brand-cyan: #22d3ee;
 }
 
 html {
   scroll-behavior: smooth;
+}
+
+/* Gradiente da marca: roxo → ciano */
+:root {
+  --brand-gradient: linear-gradient(120deg, #6d28d9 0%, #7c3aed 35%, #0891b2 100%);
+  --brand-text-gradient: linear-gradient(100deg, #a78bfa 0%, #c4b5fd 30%, #22d3ee 100%);
+}
+
+.bg-brand-gradient {
+  background-image: var(--brand-gradient);
+}
+
+.text-brand-gradient {
+  background-image: var(--brand-text-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-right: 0.06em;
 }
 
 body {
@@ -34,6 +61,11 @@ body {
 
 .font-serif {
   font-family: var(--font-serif);
+  font-weight: 400;
+}
+
+.font-display {
+  font-family: var(--font-display);
 }
 
 /* Markdown padrão (cases, propostas, etc.) */
@@ -102,55 +134,54 @@ body {
 /* Hero title — respeita Markdown (H1–H3, cor, tamanho, negrito, itálico) */
 .hero-md.markdown-body {
   color: #ffffff;
-  font-size: clamp(2.75rem, 7vw, 4.75rem);
-  font-weight: 500;
-  line-height: 0.92;
-  letter-spacing: -0.02em;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 9vw, 7.75rem);
+  font-weight: 600;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
 }
 
 .hero-md.markdown-body > * + * {
-  margin-top: 0.12em;
+  margin-top: 0.04em;
 }
 
 .hero-md p,
 .hero-md .md-h {
   margin: 0;
   color: inherit;
-  line-height: 0.92;
+  line-height: 0.9;
 }
 
 .hero-md .md-h1 {
-  font-size: 1.15em;
-  font-weight: 900;
-  letter-spacing: -0.03em;
+  font-size: 1.1em;
+  font-weight: 700;
 }
 
 .hero-md .md-h2 {
   font-size: 1em;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .hero-md .md-h3 {
-  font-size: 0.72em;
-  font-weight: 700;
+  font-size: 0.6em;
+  font-weight: 600;
 }
 
 .hero-md em {
-  display: block;
   font-family: var(--font-serif);
   font-style: italic;
-  font-weight: 500;
-  font-size: inherit;
-  color: inherit;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  padding-right: 0.08em;
+  background: var(--brand-text-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .hero-md strong {
-  display: block;
-  margin-top: 0.08em;
-  font-weight: 900;
-  font-size: inherit;
+  font-weight: 700;
   color: inherit;
-  letter-spacing: -0.03em;
 }
 
 .hero-md a {
@@ -167,7 +198,6 @@ body {
 .hero-md .md-style em,
 .hero-md .md-style strong {
   font-size: inherit !important;
-  color: inherit !important;
 }
 
 
@@ -249,6 +279,32 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .trust-marquee-track {
+    animation: none;
+  }
+}
+
+/* Grão sutil para fundos escuros */
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+}
+
+/* Marquee genérico (faixa de serviços) */
+.marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  animation: trust-marquee 40s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
     animation: none;
   }
 }

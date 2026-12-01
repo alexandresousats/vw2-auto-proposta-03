@@ -1,35 +1,40 @@
 import { motion } from 'framer-motion'
 import { howItWorks } from '../data/testimonials'
+import SectionHeading, { Accent } from './ui/SectionHeading'
 
 export default function HowItWorks() {
   return (
-    <section id="como-funciona" className="scroll-mt-20 bg-surface py-24 sm:py-28">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-2xl text-center">
-          <span className="inline-flex rounded-full border border-black/10 bg-white px-3.5 py-1 text-[11px] font-semibold tracking-wider text-muted uppercase">
-            Como funciona
-          </span>
-          <h2 className="mt-5 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-            Sua proposta pronta em 4 passos
-          </h2>
-        </div>
+    <section id="como-funciona" className="scroll-mt-24 bg-night py-24 sm:py-32">
+      <div className="mx-auto max-w-[90rem] px-4 sm:px-6 lg:px-8">
+        <SectionHeading
+          index="05"
+          eyebrow="Método VW2"
+          title={
+            <>
+              Do diagnóstico à escala, <Accent className="text-brand-gradient">sem achismo.</Accent>
+            </>
+          }
+          aside="Um processo claro, com metas definidas no começo e relatório de resultado todo mês."
+        />
 
-        <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {howItWorks.map((item, index) => (
-            <motion.div
+            <motion.li
               key={item.step}
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.35, delay: index * 0.08 }}
-              className="rounded-3xl border border-line bg-white p-6"
+              transition={{ duration: 0.4, delay: index * 0.08 }}
+              className="relative flex flex-col rounded-3xl border border-edge bg-night-2 p-7"
             >
-              <span className="font-serif text-4xl text-ink/25 italic">{item.step}</span>
-              <h3 className="mt-4 text-lg font-bold text-ink">{item.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{item.description}</p>
-            </motion.div>
+              <span className="font-serif text-6xl leading-none text-brand-gradient italic">{item.step}</span>
+              <h3 className="font-display mt-10 text-xl font-semibold tracking-tight text-white">
+                {item.title}
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-white/55">{item.description}</p>
+            </motion.li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   )

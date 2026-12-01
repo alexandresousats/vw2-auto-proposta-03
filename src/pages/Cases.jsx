@@ -26,7 +26,7 @@ export default function CasesPage() {
   return (
     <div className="min-h-screen bg-white">
       <main className="pt-28 pb-20 sm:pt-32 sm:pb-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[90rem] px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <span className="inline-flex rounded-full border border-black/10 bg-white px-3.5 py-1 text-[11px] font-semibold tracking-wider text-muted uppercase">
               Cases de sucesso
@@ -35,7 +35,7 @@ export default function CasesPage() {
               Resultados que falam por si
             </h1>
             <p className="mt-4 text-muted">
-              Marcas que confiaram na Nexo e aceleraram o crescimento com estratégia digital.
+              Marcas que confiaram na VW2 e cresceram com marca, conteúdo e tráfego trabalhando juntos.
             </p>
           </div>
 

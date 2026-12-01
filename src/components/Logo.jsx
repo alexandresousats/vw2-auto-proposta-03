@@ -1,12 +1,13 @@
 import { Link } from 'react-router-dom'
 
-export default function Logo({ className = '', to = '/', invert = false }) {
+export default function Logo({ className = '', to = '/', invert = false, size = 'md' }) {
+  const height = size === 'lg' ? 'h-10 sm:h-14' : 'h-6 sm:h-7'
   return (
     <Link to={to} className={`inline-flex items-center ${className}`}>
       <img
         src="/logo.png"
-        alt="Nexo Studio"
-        className={`h-7 w-auto sm:h-8 ${invert ? 'brightness-0 invert' : ''}`}
+        alt="VW2 Digital"
+        className={`${height} w-auto ${invert ? 'brightness-0 invert' : ''}`}
       />
     </Link>
   )

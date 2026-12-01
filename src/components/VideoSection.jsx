@@ -15,18 +15,20 @@ export default function VideoSection() {
     }
   }, [])
 
+  if (!videoUrl) return null
+
   const isDirectVideo = /\.(mp4|webm|ogg)(\?|$)/i.test(videoUrl || '')
   const embedUrl = toEmbedUrl(videoUrl)
 
   return (
-    <section className="bg-white py-16 sm:py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section className="bg-night pb-8 sm:pb-12">
+      <div className="mx-auto max-w-[90rem] px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.55 }}
-          className="relative aspect-video overflow-hidden rounded-[2rem] bg-ink"
+          className="relative aspect-video overflow-hidden rounded-[2rem] border border-edge bg-night-2"
         >
           {!videoUrl && (
             <div
@@ -51,7 +53,7 @@ export default function VideoSection() {
 
           {videoUrl && !isDirectVideo && embedUrl && (
             <iframe
-              title="Vídeo Nexo Studio"
+              title="Vídeo VW2 Digital"
               src={withAutoplay(embedUrl)}
               className="absolute inset-0 h-full w-full border-0"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"

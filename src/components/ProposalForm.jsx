@@ -116,20 +116,20 @@ export default function ProposalForm() {
       <motion.div
         initial={{ opacity: 0, scale: 0.97 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="flex flex-col items-center rounded-3xl border border-line bg-white p-8 text-center"
+        className="flex flex-col items-center rounded-[2rem] border border-brand/40 bg-brand/5 p-10 text-center"
       >
-        <span className="flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
+        <span className="flex h-14 w-14 items-center justify-center rounded-full bg-brand-gradient text-white">
           <CheckCircle2 size={28} />
         </span>
-        <h3 className="mt-4 text-xl font-bold text-ink">Proposta solicitada!</h3>
-        <p className="mt-2 max-w-md text-sm text-muted">
-          Recebemos seus dados. Nossa equipe analisa no CMS e retorna com a proposta formalizada
-          em breve.
+        <h3 className="font-display mt-5 text-2xl font-semibold text-white">Pedido recebido!</h3>
+        <p className="mt-2 max-w-md text-sm text-white/60">
+          Nosso time já está analisando. Você recebe a proposta completa em até 24h úteis, por
+          e-mail e WhatsApp.
         </p>
         <button
           type="button"
           onClick={() => setStatus('idle')}
-          className="btn-h mt-6 inline-flex items-center rounded-full bg-ink px-6 text-sm font-semibold text-white"
+          className="btn-h mt-7 inline-flex items-center rounded-full border border-edge px-6 text-sm font-semibold text-white transition hover:bg-white/5"
         >
           Montar nova proposta
         </button>
@@ -141,12 +141,14 @@ export default function ProposalForm() {
     <form
       id="proposal-form"
       onSubmit={handleSubmit}
-      className="rounded-3xl border border-line bg-white p-6 sm:p-8"
+      className="rounded-[2rem] border border-edge bg-night-2/50 p-5 sm:p-7"
       noValidate
     >
-      <h3 className="text-lg font-bold text-ink">Seus dados</h3>
-      <p className="mt-1 text-sm text-muted">
-        Preencha para recebermos e formalizarmos sua proposta.
+      <h3 className="font-display text-lg font-semibold text-white">
+        <span className="text-brand">2.</span> Seus dados
+      </h3>
+      <p className="mt-1 text-sm text-white/50">
+        Só o essencial para montarmos sua proposta.
       </p>
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
@@ -192,13 +194,14 @@ export default function ProposalForm() {
           placeholder="www.exemplo.com.br (opcional)"
         />
         <div className="sm:col-span-2">
-          <label className="mb-1.5 block text-sm font-medium text-ink">Mensagem adicional</label>
+          <label htmlFor="proposal-message" className="mb-1.5 block text-sm font-medium text-white/80">Qual é o seu principal objetivo?</label>
           <textarea
+            id="proposal-message"
             rows={3}
             value={form.message}
             onChange={handleChange('message')}
-            placeholder="Conte um pouco sobre seus objetivos..."
-            className="w-full resize-none rounded-2xl border border-line bg-white px-3.5 py-2.5 text-sm outline-none transition placeholder:text-muted-light focus:border-ink focus:ring-2 focus:ring-ink/10"
+            placeholder="Ex.: dobrar os agendamentos, lançar uma marca nova, vender mais pelo Instagram..."
+            className="w-full resize-none rounded-2xl border border-edge bg-night px-4 py-3 text-sm text-white outline-none transition placeholder:text-white/30 focus:border-brand focus:ring-2 focus:ring-brand/30"
           />
         </div>
       </div>
@@ -209,7 +212,7 @@ export default function ProposalForm() {
             initial={{ opacity: 0, y: -4 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            className="mt-4 flex items-center gap-2 text-sm text-red-600"
+            className="mt-4 flex items-center gap-2 text-sm text-red-400"
           >
             <AlertCircle size={16} />
             Selecione ao menos um serviço antes de enviar.
@@ -220,7 +223,7 @@ export default function ProposalForm() {
             initial={{ opacity: 0, y: -4 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            className="mt-4 flex items-center gap-2 text-sm text-red-600"
+            className="mt-4 flex items-center gap-2 text-sm text-red-400"
           >
             <AlertCircle size={16} />
             {submitError}
@@ -231,7 +234,7 @@ export default function ProposalForm() {
       <button
         type="submit"
         disabled={status === 'loading'}
-        className="btn-h mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-ink text-sm font-semibold text-white transition hover:bg-ink-soft disabled:opacity-70 sm:w-auto sm:px-8"
+        className="mt-7 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-brand-gradient text-sm font-semibold text-white transition hover:brightness-110 disabled:opacity-70 sm:w-auto sm:px-8"
       >
         {status === 'loading' ? (
           <>
@@ -239,7 +242,7 @@ export default function ProposalForm() {
             Enviando...
           </>
         ) : (
-          'Solicitar Proposta'
+          'Enviar e receber proposta'
         )}
       </button>
     </form>
@@ -247,22 +250,24 @@ export default function ProposalForm() {
 }
 
 function Field({ label, error, required, className = '', type = 'text', ...props }) {
+  const id = `field-${label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`
   return (
     <div className={className}>
-      <label className="mb-1.5 block text-sm font-medium text-ink">
+      <label htmlFor={id} className="mb-1.5 block text-sm font-medium text-white/80">
         {label}
-        {required && <span className="text-muted"> *</span>}
+        {required && <span className="text-white/40"> *</span>}
       </label>
       <input
+        id={id}
         type={type}
-        className={`input-h w-full rounded-full border bg-white px-4 text-sm outline-none transition placeholder:text-muted-light focus:ring-2 ${
+        className={`h-12 w-full rounded-full border bg-night px-4 text-sm text-white outline-none transition placeholder:text-white/30 focus:ring-2 ${
           error
-            ? 'border-red-400 focus:border-red-400 focus:ring-red-100'
-            : 'border-line focus:border-ink focus:ring-ink/10'
+            ? 'border-red-400 focus:border-red-400 focus:ring-red-400/20'
+            : 'border-edge focus:border-brand focus:ring-brand/30'
         }`}
         {...props}
       />
-      {error && <p className="mt-1 text-xs text-red-600">{error}</p>}
+      {error && <p className="mt-1 text-xs text-red-400">{error}</p>}
     </div>
   )
 }

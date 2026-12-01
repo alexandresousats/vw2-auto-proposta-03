@@ -4,7 +4,7 @@ export const testimonials = [
     name: 'Marina Costa',
     role: 'CEO, NovaTech Solutions',
     quote:
-      'Em três meses a Nexo Studio transformou nosso funil. Saímos de contatos esparsos para um fluxo previsível e mensurável.',
+      'Em três meses a VW2 mudou nosso comercial. Saímos de contatos soltos para uma agenda de reuniões previsível, com número na mão todo mês.',
     rating: 5,
   },
   {
@@ -12,7 +12,7 @@ export const testimonials = [
     name: 'Rafael Mendes',
     role: 'Diretor Comercial, Atlas Imóveis',
     quote:
-      'A proposta interativa já mostrou profissionalismo. O time entregou exatamente o que combinamos — com resultados acima do esperado.',
+      'A proposta já veio clara e sem enrolação. Entregaram o combinado e as visitas qualificadas mais que dobraram.',
     rating: 5,
   },
   {
@@ -20,7 +20,7 @@ export const testimonials = [
     name: 'Juliana Ferreira',
     role: 'Fundadora, Casa Aurora',
     quote:
-      'Identidade, conteúdo e tráfego trabalhando juntos. Nossa marca nunca esteve tão forte — e as vendas acompanharam.',
+      'Marca, conteúdo e anúncio finalmente falando a mesma língua. A loja nunca vendeu tanto pelo Instagram.',
     rating: 5,
   },
 ]
@@ -28,22 +28,26 @@ export const testimonials = [
 export const howItWorks = [
   {
     step: '01',
-    title: 'Escolha os serviços',
-    description: 'Selecione os serviços que fazem sentido para o momento do seu negócio.',
+    title: 'Diagnóstico',
+    description:
+      'Analisamos marca, perfil, site, anúncios e atendimento para achar onde você está perdendo clientes.',
   },
   {
     step: '02',
-    title: 'Personalize a proposta',
-    description: 'Adicione observações por serviço e conte detalhes importantes sobre sua demanda.',
+    title: 'Plano de crescimento',
+    description:
+      'Definimos metas, público, mensagem e canais. Você sabe o que será feito e quanto queremos alcançar.',
   },
   {
     step: '03',
-    title: 'Envie seus dados',
-    description: 'Preencha um formulário curto. Recebemos tudo organizado e pronto para análise.',
+    title: 'Execução',
+    description:
+      'Marca, conteúdo, sites e campanhas no ar com um time dedicado e calendário aprovado com você.',
   },
   {
     step: '04',
-    title: 'Receba a proposta formal',
-    description: 'Nossa equipe analisa, formaliza e retorna com a proposta comercial completa.',
+    title: 'Otimização e escala',
+    description:
+      'Relatório mensal, testes contínuos e investimento onde dá mais retorno. O que funciona, a gente escala.',
   },
 ]

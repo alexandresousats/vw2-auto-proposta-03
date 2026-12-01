@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
+import { ArrowUpRight } from 'lucide-react'
 import { projects as fallbackProjects } from '../data/projects'
 import { cms } from '../lib/cms'
+import PortfolioGrid from './PortfolioGrid'
+import SectionHeading, { Accent } from './ui/SectionHeading'
 
 export default function SelectedProjects() {
   const [projects, setProjects] = useState(fallbackProjects)
@@ -18,48 +20,36 @@ export default function SelectedProjects() {
   }, [])
 
   return (
-    <section id="projetos" className="scroll-mt-20 bg-black py-20 sm:py-24">
+    <section id="projetos" className="scroll-mt-24 bg-night py-24 sm:py-32">
       <div className="mx-auto max-w-[90rem] px-4 sm:px-6 lg:px-8">
-        <div className="mb-10 flex items-end justify-between gap-4 sm:mb-12">
-          <h2 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-            Projetos Selecionados
-          </h2>
-          <Link
-            to="/projetos"
-            className="shrink-0 text-sm text-white underline underline-offset-4 decoration-white/50 transition hover:decoration-white"
-          >
-            Ver todos
-          </Link>
+        <SectionHeading
+          index="01"
+          eyebrow="Portfólio"
+          title={
+            <>
+              Trabalho que <Accent className="text-brand-gradient">fala por nós.</Accent>
+            </>
+          }
+          aside={
+            <>
+              Marcas, campanhas e conteúdos que criamos para negócios que queriam ser lembrados
+              e escolhidos.
+            </>
+          }
+        />
+
+        <div className="mt-12">
+          <PortfolioGrid projects={projects} limit={7} />
         </div>
 
-        <div className="columns-1 gap-5 sm:columns-2 lg:columns-4">
-          {projects.map((project, index) => (
-            <motion.article
-              key={project.id}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.4, delay: Math.min(index * 0.05, 0.3) }}
-              className="mb-5 break-inside-avoid"
-            >
-              <Link to={`/projetos/${project.slug || project.id}`} className="group block">
-                <div
-                  className={`overflow-hidden rounded-xl bg-white/5 ${
-                    project.tall ? 'aspect-[3/4]' : 'aspect-[4/3]'
-                  }`}
-                >
-                  <img
-                    src={project.image}
-                    alt={project.name}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]"
-                  />
-                </div>
-                <h3 className="mt-3 text-base font-semibold text-white">{project.name}</h3>
-                <p className="mt-0.5 text-sm text-white/45">{project.category}</p>
-              </Link>
-            </motion.article>
-          ))}
+        <div className="mt-10 flex justify-center">
+          <Link
+            to="/projetos"
+            className="btn-h inline-flex items-center gap-1.5 rounded-full border border-edge px-6 text-sm font-medium text-white transition hover:bg-white/5"
+          >
+            Ver portfólio completo
+            <ArrowUpRight size={16} />
+          </Link>
         </div>
       </div>
     </section>
