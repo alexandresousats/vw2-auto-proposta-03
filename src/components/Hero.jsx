@@ -64,17 +64,16 @@ export default function Hero() {
         aria-hidden
         className="absolute inset-0 -z-10"
       >
-        {/* No desktop a foto começa em 25% e funde à esquerda, deixando as pessoas ao lado do título */}
         <img
           src={content?.image || fallback.image}
           alt=""
-          className="absolute inset-y-0 right-0 h-full w-full object-cover lg:w-[75%] lg:[mask-image:linear-gradient(to_right,transparent,black_35%)]"
+          className="h-full w-full object-cover"
           style={{ objectPosition: content?.objectPosition || fallback.objectPosition }}
         />
-        {/* Camadas para leitura do texto */}
-        <div className="absolute inset-0 bg-gradient-to-r from-night via-night/60 to-transparent lg:via-night/40" />
-        <div className="absolute inset-0 bg-gradient-to-t from-night via-night/20 to-night/50" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_20%,rgba(124,58,237,0.35),transparent_55%),radial-gradient(ellipse_at_95%_85%,rgba(8,145,178,0.3),transparent_50%)] mix-blend-screen" />
+        {/* Camadas para leitura do texto (texto fica na base, dos dois lados) */}
+        <div className="absolute inset-0 bg-gradient-to-t from-night via-night/40 to-night/40" />
+        <div className="absolute inset-0 bg-gradient-to-r from-night/70 via-transparent to-night/70" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_15%_20%,rgba(124,58,237,0.3),transparent_55%),radial-gradient(ellipse_at_90%_80%,rgba(8,145,178,0.28),transparent_50%)] mix-blend-screen" />
         <div className="grain absolute inset-0" />
       </motion.div>
 
@@ -84,59 +83,52 @@ export default function Hero() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-            className="max-w-4xl"
+            className="grid items-end gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:gap-16"
           >
-            <p className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-night/40 py-1.5 pr-4 pl-2 text-xs text-white/80 backdrop-blur-md">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-gradient opacity-60" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-gradient" />
-              </span>
-              Agência de crescimento · Agenda aberta
-            </p>
+            <div className="min-w-0">
+              <h1>
+                <Markdown content={content.title} className="hero-md" />
+              </h1>
 
-            <h1 className="mt-7">
-              <Markdown content={content.title} className="hero-md" />
-            </h1>
-
-            <p className="mt-7 max-w-xl text-lg leading-relaxed text-white/75">
-              {content.subtitle}
-            </p>
-
-            <div className="mt-9 flex flex-wrap items-center gap-3">
-              <a
-                href={ctaHref}
-                onClick={(e) => scrollToAnchor(e, ctaHref)}
-                target={isExternalLink(ctaHref) ? '_blank' : undefined}
-                rel={isExternalLink(ctaHref) ? 'noreferrer' : undefined}
-                className="group inline-flex h-14 items-center gap-2 rounded-full bg-brand-gradient px-7 text-base font-semibold text-white shadow-lg shadow-accent-purple/25 transition hover:brightness-110"
-              >
-                {content.ctaLabel}
-                <ArrowUpRight
-                  size={18}
-                  strokeWidth={2.25}
-                  className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                />
-              </a>
-              <a
-                href="#projetos"
-                onClick={(e) => scrollToAnchor(e, '#projetos')}
-                className="inline-flex h-14 items-center gap-2 rounded-full border border-white/20 bg-night/30 px-7 text-base font-medium text-white backdrop-blur-md transition hover:bg-white/10"
-              >
-                Ver portfólio
-                <ArrowDownRight size={18} />
-              </a>
+              <div className="mt-9 flex flex-wrap items-center gap-3">
+                <a
+                  href={ctaHref}
+                  onClick={(e) => scrollToAnchor(e, ctaHref)}
+                  target={isExternalLink(ctaHref) ? '_blank' : undefined}
+                  rel={isExternalLink(ctaHref) ? 'noreferrer' : undefined}
+                  className="group inline-flex h-14 items-center gap-2 rounded-full bg-brand-gradient px-7 text-base font-semibold text-white shadow-lg shadow-accent-purple/25 transition hover:brightness-110"
+                >
+                  {content.ctaLabel}
+                  <ArrowUpRight
+                    size={18}
+                    strokeWidth={2.25}
+                    className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  />
+                </a>
+                <a
+                  href="#projetos"
+                  onClick={(e) => scrollToAnchor(e, '#projetos')}
+                  className="inline-flex h-14 items-center gap-2 rounded-full border border-white/20 bg-night/30 px-7 text-base font-medium text-white backdrop-blur-md transition hover:bg-white/10"
+                >
+                  Ver portfólio
+                  <ArrowDownRight size={18} />
+                </a>
+              </div>
             </div>
 
-            <ul className="mt-8 flex flex-wrap gap-2" aria-label="O que fazemos">
-              {content.tags.map((tag) => (
-                <li
-                  key={tag}
-                  className="rounded-full border border-white/15 bg-night/40 px-3.5 py-1.5 text-xs font-medium text-white/85 backdrop-blur-md"
-                >
-                  {tag}
-                </li>
-              ))}
-            </ul>
+            <div className="min-w-0 lg:pb-2">
+              <p className="text-lg leading-relaxed text-white/80">{content.subtitle}</p>
+              <ul className="mt-6 flex flex-wrap gap-2" aria-label="O que fazemos">
+                {content.tags.map((tag) => (
+                  <li
+                    key={tag}
+                    className="rounded-full border border-white/15 bg-night/40 px-3.5 py-1.5 text-xs font-medium text-white/85 backdrop-blur-md"
+                  >
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </motion.div>
         ) : (
           <div className="flex min-h-[24rem] flex-col justify-end gap-4 opacity-40" aria-hidden>
