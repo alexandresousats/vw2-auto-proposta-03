@@ -10,10 +10,10 @@
                 <x-filament::input type="search" wire:model.live.debounce.300ms="search" placeholder="Buscar empresa ou contato…" />
             </x-filament::input.wrapper>
         </div>
-        <span class="text-sm text-gray-500" wire:loading.remove>
+        <span class="text-sm text-(--nx-muted)" wire:loading.remove>
             {{ collect($columns)->flatten()->count() }} propostas
         </span>
-        <x-filament::loading-indicator class="h-5 w-5 text-gray-400" wire:loading />
+        <x-filament::loading-indicator class="h-5 w-5 text-(--nx-faint)" wire:loading />
     </div>
 
     <div
@@ -38,18 +38,12 @@
                 x-on:drop.prevent="drop(@js($status))"
                 wire:key="col-{{ $status }}"
             >
-                <header class="flex items-center justify-between gap-2 px-3 pb-2 pt-3">
-                    <div class="flex items-center gap-2">
-                        <x-filament::badge :color="Proposal::STATUS_COLORS[$status]" :icon="Proposal::STATUS_ICONS[$status]" size="sm">
-                            {{ Proposal::STATUSES[$status] }}
-                        </x-filament::badge>
-                    </div>
-                    <span class="rounded-full bg-white px-2 py-0.5 text-xs font-semibold text-gray-600 ring-1 ring-gray-950/5 dark:bg-white/10 dark:text-gray-300 dark:ring-white/10">
-                        {{ $items->count() }}
-                    </span>
+                <header class="flex items-baseline justify-between gap-2 border-b border-(--nx-line) pb-3">
+                    <h2 class="text-sm font-medium text-(--nx-ink)">{{ Proposal::STATUSES[$status] }}</h2>
+                    <span class="text-xs text-(--nx-faint) tabular-nums">{{ $items->count() }}</span>
                 </header>
 
-                <div class="flex min-h-40 flex-1 flex-col gap-2 px-2 pb-3">
+                <div class="flex min-h-40 flex-1 flex-col gap-3 pt-4">
                     @forelse ($items as $proposal)
                         <article
                             class="nx-card"
@@ -61,39 +55,39 @@
                         >
                             <a href="{{ $this->editUrl($proposal) }}" wire:navigate class="block">
                                 <div class="flex items-start justify-between gap-2">
-                                    <h3 class="text-sm font-semibold text-gray-950 dark:text-white">{{ $proposal->company }}</h3>
+                                    <h3 class="text-sm font-medium text-(--nx-ink)">{{ $proposal->company }}</h3>
                                     @if ($proposal->client_response)
                                         <x-filament::icon
                                             :icon="$proposal->client_response === 'accept' ? 'heroicon-s-check-circle' : 'heroicon-s-chat-bubble-left-ellipsis'"
-                                            @class(['h-4 w-4 shrink-0', 'text-success-500' => $proposal->client_response === 'accept', 'text-danger-500' => $proposal->client_response !== 'accept'])
+                                            class="h-4 w-4 shrink-0 text-(--nx-muted)"
                                         />
                                     @endif
                                 </div>
-                                <p class="mt-0.5 text-xs text-gray-500">{{ $proposal->full_name }}</p>
+                                <p class="mt-1 text-xs text-(--nx-muted)">{{ $proposal->full_name }}</p>
 
                                 @if (filled($proposal->services))
-                                    <div class="mt-2 flex flex-wrap gap-1">
+                                    <div class="mt-3 flex flex-wrap gap-1">
                                         @foreach (collect($proposal->services)->take(3) as $service)
-                                            <span class="rounded-md bg-gray-100 px-1.5 py-0.5 text-[11px] font-medium text-gray-600 dark:bg-white/10 dark:text-gray-300">
+                                            <span class="rounded-full bg-neutral-100 px-2 py-0.5 text-[11px] text-neutral-600 dark:bg-white/10 dark:text-neutral-300">
                                                 {{ $service['title'] ?? $service['serviceId'] ?? '' }}
                                             </span>
                                         @endforeach
                                         @if (count($proposal->services) > 3)
-                                            <span class="px-1 py-0.5 text-[11px] text-gray-400">+{{ count($proposal->services) - 3 }}</span>
+                                            <span class="px-1 py-0.5 text-[11px] text-(--nx-faint)">+{{ count($proposal->services) - 3 }}</span>
                                         @endif
                                     </div>
                                 @endif
 
-                                <div class="mt-3 flex items-center justify-between text-[11px] text-gray-400">
+                                <div class="mt-4 flex items-center justify-between text-[11px] text-(--nx-faint)">
                                     <span>{{ $proposal->created_at?->diffForHumans() }}</span>
                                     @if ($proposal->formal_price)
-                                        <span class="font-semibold text-gray-700 dark:text-gray-200">{{ $proposal->formal_price }}</span>
+                                        <span class="font-medium text-(--nx-ink) tabular-nums">{{ $proposal->formal_price }}</span>
                                     @endif
                                 </div>
                             </a>
                         </article>
                     @empty
-                        <div class="flex flex-1 items-center justify-center rounded-lg border-2 border-dashed border-gray-200 p-4 text-center text-xs text-gray-400 dark:border-white/10">
+                        <div class="flex flex-1 items-center justify-center rounded-lg border border-dashed border-(--nx-line) p-4 text-center text-xs text-(--nx-faint)">
                             Solte um card aqui
                         </div>
                     @endforelse

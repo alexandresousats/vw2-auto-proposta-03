@@ -12,7 +12,7 @@ class ProposalsChart extends ChartWidget
 
     protected ?string $heading = 'Propostas por mês';
 
-    protected ?string $description = 'Recebidas pelo site × aceitas, últimos 6 meses';
+    protected ?string $description = 'Últimos 6 meses';
 
     protected ?string $maxHeight = '260px';
 
@@ -26,34 +26,54 @@ class ProposalsChart extends ChartWidget
         $received = $months->map(fn ($m) => $all->filter(fn ($p) => $p->created_at->isSameMonth($m))->count());
         $accepted = $months->map(fn ($m) => $all->filter(fn ($p) => $p->created_at->isSameMonth($m) && in_array($p->status, ['aceita', 'fechada'], true))->count());
 
+        // Linhas do gráfico: a única cor do painel, junto com as setas de tendência.
+        $line = fn (string $label, array $data, string $color) => [
+            'label' => $label,
+            'data' => $data,
+            'borderColor' => $color,
+            'backgroundColor' => $color,
+            'borderWidth' => 1.5,
+            'fill' => false,
+            'pointRadius' => 0,
+            'pointHoverRadius' => 3,
+            'cubicInterpolationMode' => 'monotone',
+        ];
+
         return [
             'datasets' => [
-                [
-                    'label' => 'Recebidas',
-                    'data' => $received->all(),
-                    'borderColor' => '#8b5cf6',
-                    'backgroundColor' => 'rgba(139, 92, 246, 0.12)',
-                    'fill' => true,
-                    'cubicInterpolationMode' => 'monotone',
-                ],
-                [
-                    'label' => 'Aceitas',
-                    'data' => $accepted->all(),
-                    'borderColor' => '#22c55e',
-                    'backgroundColor' => 'rgba(34, 197, 94, 0.08)',
-                    'fill' => true,
-                    'cubicInterpolationMode' => 'monotone',
-                ],
+                $line('Recebidas', $received->all(), '#8b5cf6'),
+                $line('Aceitas', $accepted->all(), '#16a34a'),
             ],
-            'labels' => $months->map(fn ($m) => ucfirst($m->translatedFormat('M/y')))->all(),
+            'labels' => $months->map(fn ($m) => ucfirst($m->translatedFormat('M')))->all(),
         ];
     }
 
     protected function getOptions(): array
     {
+        $muted = '#a3a3a3';
+
         return [
-            'plugins' => ['legend' => ['position' => 'bottom']],
-            'scales' => ['y' => ['beginAtZero' => true, 'ticks' => ['precision' => 0]]],
+            'interaction' => ['mode' => 'index', 'intersect' => false],
+            'plugins' => [
+                'legend' => [
+                    'position' => 'top',
+                    'align' => 'end',
+                    'labels' => ['boxWidth' => 8, 'boxHeight' => 8, 'usePointStyle' => true, 'pointStyle' => 'circle', 'color' => $muted, 'padding' => 16],
+                ],
+            ],
+            'scales' => [
+                'x' => [
+                    'grid' => ['display' => false],
+                    'border' => ['display' => false],
+                    'ticks' => ['color' => $muted],
+                ],
+                'y' => [
+                    'beginAtZero' => true,
+                    'grid' => ['color' => 'rgba(127, 127, 127, 0.12)'],
+                    'border' => ['display' => false],
+                    'ticks' => ['precision' => 0, 'color' => $muted, 'maxTicksLimit' => 4],
+                ],
+            ],
         ];
     }
 
