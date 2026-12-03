@@ -147,7 +147,7 @@ body,
 
 /* ================= Página ================= */
 .fi-main {
-    @apply lg:px-12 xl:px-16;
+    @apply lg:px-10 xl:px-12;
 }
 
 .fi-page-header-main-ctn {
@@ -467,6 +467,56 @@ body,
 
 .nx-eyebrow {
     @apply mb-6 text-sm font-medium text-(--nx-ink);
+}
+
+/* Rankings da página Analytics: mesma régua da lista de atalhos, com barra neutra de fundo */
+.nx-rank-head {
+    @apply flex items-baseline justify-between gap-4;
+}
+
+.nx-rank-head__metric {
+    @apply text-xs text-(--nx-faint);
+}
+
+.nx-rank {
+    @apply flex flex-col divide-y divide-(--nx-line) border-y border-(--nx-line);
+}
+
+.nx-rank__row {
+    @apply relative flex items-center justify-between gap-4 py-3.5 text-sm;
+}
+
+.nx-rank__bar {
+    @apply absolute inset-y-1.5 left-0 rounded-sm bg-neutral-100 dark:bg-white/5;
+}
+
+.nx-rank__label {
+    @apply relative min-w-0 truncate pl-2 text-(--nx-ink);
+}
+
+.nx-rank__value {
+    @apply relative shrink-0 pr-2 text-(--nx-muted) tabular-nums;
+}
+
+/* Estado vazio / configuração */
+.nx-empty {
+    @apply flex flex-col items-start gap-4 border-y border-(--nx-line) py-10;
+}
+
+.nx-empty .nx-eyebrow {
+    @apply mb-0;
+}
+
+.nx-empty__text {
+    @apply max-w-2xl text-sm text-(--nx-muted);
+}
+
+.nx-steps {
+    @apply flex max-w-2xl list-decimal flex-col gap-2 pl-5 text-sm text-(--nx-muted) marker:text-(--nx-faint);
+}
+
+.nx-steps strong {
+    @apply font-medium text-(--nx-ink);
 }
 
 /* ================= Login ================= */

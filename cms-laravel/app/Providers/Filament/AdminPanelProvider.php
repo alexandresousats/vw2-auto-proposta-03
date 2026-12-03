@@ -64,7 +64,7 @@ class AdminPanelProvider extends PanelProvider
             ->font('Inter')
             ->defaultThemeMode(ThemeMode::Light)
             ->viteTheme('resources/css/filament/admin/theme.css')
-            ->maxContentWidth(Width::SixExtraLarge)
+            ->maxContentWidth(Width::ScreenTwoExtraLarge)
             // Sem header: logo, busca e usuário ficam na sidebar.
             ->topbar(false)
             ->sidebarWidth('16rem')

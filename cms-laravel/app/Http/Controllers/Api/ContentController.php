@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Filament\Pages\EditFooter;
 use App\Http\Controllers\Controller;
 use App\Models\Audience;
 use App\Models\CaseStudy;
@@ -9,6 +10,8 @@ use App\Models\Project;
 use App\Models\Service;
 use App\Models\SiteGlobal;
 use App\Models\Testimonial;
+use App\Support\GoogleAnalytics;
+use App\Support\LegalTexts;
 use App\Support\MediaUrl;
 use App\Support\PageBlocks;
 use Illuminate\Http\JsonResponse;
@@ -121,6 +124,26 @@ class ContentController extends Controller
             ],
             'video-section' => ['videoUrl' => $data['videoUrl'] ?? ''],
             'home-page' => ['blocks' => PageBlocks::toApi($data['blocks'] ?? [])],
+            // Só o ID público de rastreamento; a conta de serviço nunca sai daqui.
+            'analytics' => ['measurementId' => GoogleAnalytics::settings()['measurementId']],
+            'legal' => LegalTexts::forSite(),
+            'footer' => (function () use ($data) {
+                $data = $data ?: EditFooter::defaults();
+
+                return [
+                    'description' => $data['description'] ?? '',
+                    'ctaLabel' => $data['ctaLabel'] ?? '',
+                    'ctaLink' => $data['ctaLink'] ?? '',
+                    'links' => collect($data['links'] ?? [])
+                        ->filter(fn ($l) => filled($l['label'] ?? null) && filled($l['url'] ?? null))
+                        ->map(fn ($l) => ['label' => $l['label'], 'url' => $l['url']])
+                        ->values(),
+                    'email' => $data['email'] ?? '',
+                    'phone' => $data['phone'] ?? '',
+                    'copyright' => $data['copyright'] ?? '',
+                    'tagline' => $data['tagline'] ?? '',
+                ];
+            })(),
         });
     }
 

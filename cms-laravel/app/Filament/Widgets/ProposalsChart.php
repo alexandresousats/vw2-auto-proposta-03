@@ -50,6 +50,12 @@ class ProposalsChart extends ChartWidget
 
     protected function getOptions(): array
     {
+        return static::chartOptions();
+    }
+
+    /** Opções do gráfico de linhas do painel (também usadas na página Analytics). */
+    public static function chartOptions(): array
+    {
         $muted = '#a3a3a3';
 
         return [

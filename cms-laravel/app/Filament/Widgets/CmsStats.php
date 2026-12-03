@@ -64,7 +64,7 @@ class CmsStats extends Widget
                 'value' => (string) $new,
                 'note' => "{$thisWeek} nos últimos 7 dias",
                 'trend' => $thisWeek - $lastWeek,
-                'spark' => $this->sparkPath($spark),
+                'spark' => static::sparkPath($spark),
                 'url' => ProposalResource::getUrl('index', ['tab' => 'nova']),
             ],
             [
@@ -95,7 +95,7 @@ class CmsStats extends Widget
     }
 
     /** @param  array<int, int>  $points */
-    protected function sparkPath(array $points): ?string
+    public static function sparkPath(array $points): ?string
     {
         if (count($points) < 2) {
             return null;
