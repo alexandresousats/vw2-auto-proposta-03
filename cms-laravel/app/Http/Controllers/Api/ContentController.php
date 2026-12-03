@@ -96,6 +96,15 @@ class ContentController extends Controller
                 'subtitle' => $data['subtitle'] ?? '',
                 'ctaLabel' => $data['ctaLabel'] ?? '',
                 'ctaLink' => $data['ctaLink'] ?? '#proposta',
+                // null = nunca salvo (o site usa o padrão); '' / [] = esconder no site.
+                'secondaryCtaLabel' => array_key_exists('secondaryCtaLabel', $data) ? ($data['secondaryCtaLabel'] ?? '') : null,
+                'secondaryCtaLink' => $data['secondaryCtaLink'] ?? null,
+                'stats' => array_key_exists('stats', $data)
+                    ? collect($data['stats'] ?? [])
+                        ->filter(fn ($s) => filled($s['value'] ?? null))
+                        ->map(fn ($s) => ['value' => $s['value'], 'label' => $s['label'] ?? ''])
+                        ->values()
+                    : null,
                 'image' => MediaUrl::pick($data['media']['image'] ?? null, $data['media']['image_url'] ?? null),
                 'height' => (int) ($data['media']['height'] ?? 85),
                 'objectPosition' => $data['media']['objectPosition'] ?? 'center',

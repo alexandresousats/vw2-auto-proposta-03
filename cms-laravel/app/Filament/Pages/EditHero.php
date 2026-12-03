@@ -37,12 +37,19 @@ class EditHero extends GlobalPage
     public static function defaults(): array
     {
         return [
-            'media' => ['image_url' => '/hero-team.png', 'image' => null, 'height' => 85, 'objectPosition' => 'center'],
-            'tags' => ['Design Inteligente', 'Experiências', 'Estratégia', 'Marca'],
-            'title' => "<span style=\"color:#ffffff\">*Design criativo*</span>\n\n<span style=\"color:#ffffff\">**ESTRATÉGIA**</span>",
-            'subtitle' => 'Monte sua proposta personalizada em minutos e impulsione o crescimento do seu negócio.',
-            'ctaLabel' => 'Vamos conversar',
+            'media' => ['image_url' => '/hero-team.png', 'image' => null, 'height' => 100, 'objectPosition' => 'center'],
+            'tags' => ['Marca', 'Conteúdo', 'Tráfego', 'Vendas'],
+            'title' => "Marcas que\n\n*crescem*\n\nde verdade.",
+            'subtitle' => 'Somos a VW2 Digital, agência de crescimento. Marca, conteúdo e tráfego trabalhando juntos para trazer clientes, e não só curtidas.',
+            'ctaLabel' => 'Montar minha proposta',
             'ctaLink' => '#proposta',
+            'secondaryCtaLabel' => 'Ver portfólio',
+            'secondaryCtaLink' => '#projetos',
+            'stats' => [
+                ['value' => '+120', 'label' => 'marcas atendidas'],
+                ['value' => '4.8x', 'label' => 'retorno médio em mídia'],
+                ['value' => '8 anos', 'label' => 'fazendo marcas crescerem'],
+            ],
         ];
     }
 
@@ -61,7 +68,27 @@ class EditHero extends GlobalPage
                             TextInput::make('ctaLink')->label('Link do botão')
                                 ->helperText('URL completa (ex.: https://wa.me/55...) ou âncora (ex.: #proposta).'),
                         ]),
+                        Grid::make(2)->schema([
+                            TextInput::make('secondaryCtaLabel')->label('Texto do botão secundário')
+                                ->helperText('Deixe vazio para esconder o botão.'),
+                            TextInput::make('secondaryCtaLink')->label('Link do botão secundário')
+                                ->helperText('URL completa ou âncora (ex.: #projetos).'),
+                        ]),
                     ]),
+                    Section::make('Números')->icon('heroicon-o-chart-bar')->collapsible()
+                        ->description('Faixa de números na base do hero. Até 3 ficam lado a lado.')
+                        ->schema([
+                            Repeater::make('stats')->hiddenLabel()
+                                ->addActionLabel('Adicionar número')
+                                ->reorderableWithButtons()
+                                ->maxItems(3)
+                                ->grid(3)
+                                ->itemLabel(fn (array $state) => $state['value'] ?? 'Número')
+                                ->schema([
+                                    TextInput::make('value')->label('Número')->required()->placeholder('Ex.: +120'),
+                                    TextInput::make('label')->label('Legenda')->required()->placeholder('Ex.: marcas atendidas'),
+                                ]),
+                        ]),
                     Section::make('Tags')->icon('heroicon-o-tag')->collapsible()->schema([
                         Repeater::make('tags')->hiddenLabel()
                             ->simple(TextInput::make('label')->required()->placeholder('Ex.: Estratégia'))

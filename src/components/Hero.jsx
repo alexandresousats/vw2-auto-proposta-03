@@ -12,17 +12,18 @@ const fallback = {
     'Somos a VW2 Digital, agência de crescimento. Marca, conteúdo e tráfego trabalhando juntos para trazer clientes, e não só curtidas.',
   ctaLabel: 'Montar minha proposta',
   ctaLink: '#proposta',
+  secondaryCtaLabel: 'Ver portfólio',
+  secondaryCtaLink: '#projetos',
+  // Números de vitrine do hero (editáveis no CMS → Hero → Números).
+  stats: [
+    { value: '+120', label: 'marcas atendidas' },
+    { value: '4.8x', label: 'retorno médio em mídia' },
+    { value: '8 anos', label: 'fazendo marcas crescerem' },
+  ],
   image: '/hero-team.png?v=3',
   height: 100,
   objectPosition: 'center',
 }
-
-// Números de vitrine do hero. Troque pelos dados reais da agência.
-const stats = [
-  { value: '+120', label: 'marcas atendidas' },
-  { value: '4.8x', label: 'retorno médio em mídia' },
-  { value: '8 anos', label: 'fazendo marcas crescerem' },
-]
 
 function isExternalLink(href) {
   return /^(https?:|mailto:|tel:|wa\.me)/i.test(href || '')
@@ -37,6 +38,10 @@ async function fetchHero() {
     subtitle: remote.subtitle || fallback.subtitle,
     ctaLabel: remote.ctaLabel || fallback.ctaLabel,
     ctaLink: remote.ctaLink || fallback.ctaLink,
+    // null = nunca salvo no CMS (usa o padrão); '' ou [] = esconder.
+    secondaryCtaLabel: remote.secondaryCtaLabel ?? fallback.secondaryCtaLabel,
+    secondaryCtaLink: remote.secondaryCtaLink || fallback.secondaryCtaLink,
+    stats: remote.stats ?? fallback.stats,
     image: remote.image || fallback.image,
     height: remote.height || fallback.height,
     objectPosition: remote.objectPosition || fallback.objectPosition,
@@ -51,6 +56,9 @@ export default function Hero() {
 
   const heightVh = Math.min(100, Math.max(70, content?.height || fallback.height))
   const ctaHref = content?.ctaLink || fallback.ctaLink
+  const secondaryLabel = content?.secondaryCtaLabel ?? fallback.secondaryCtaLabel
+  const secondaryHref = content?.secondaryCtaLink || fallback.secondaryCtaLink
+  const stats = content?.stats ?? fallback.stats
 
   return (
     <section
@@ -105,14 +113,18 @@ export default function Hero() {
                     className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   />
                 </a>
-                <a
-                  href="#projetos"
-                  onClick={(e) => scrollToAnchor(e, '#projetos')}
-                  className="inline-flex h-14 items-center gap-2 rounded-full border border-white/20 bg-night/30 px-7 text-base font-medium text-white backdrop-blur-md transition hover:bg-white/10"
-                >
-                  Ver portfólio
-                  <ArrowDownRight size={18} />
-                </a>
+                {secondaryLabel && (
+                  <a
+                    href={secondaryHref}
+                    onClick={(e) => scrollToAnchor(e, secondaryHref)}
+                    target={isExternalLink(secondaryHref) ? '_blank' : undefined}
+                    rel={isExternalLink(secondaryHref) ? 'noreferrer' : undefined}
+                    className="inline-flex h-14 items-center gap-2 rounded-full border border-white/20 bg-night/30 px-7 text-base font-medium text-white backdrop-blur-md transition hover:bg-white/10"
+                  >
+                    {secondaryLabel}
+                    <ArrowDownRight size={18} />
+                  </a>
+                )}
               </div>
             </div>
 
@@ -138,14 +150,15 @@ export default function Hero() {
           </div>
         )}
 
+        {stats.length > 0 && (
         <motion.dl
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.25 }}
           className="mt-14 grid grid-cols-1 divide-y divide-white/15 border-t border-white/15 sm:mt-16 sm:grid-cols-3 sm:divide-x sm:divide-y-0"
         >
-          {stats.map((stat) => (
-            <div key={stat.label} className="flex items-baseline gap-3 py-5 sm:flex-col sm:gap-1 sm:px-6 sm:first:pl-0">
+          {stats.map((stat, i) => (
+            <div key={`${stat.value}-${i}`} className="flex items-baseline gap-3 py-5 sm:flex-col sm:gap-1 sm:px-6 sm:first:pl-0">
               <dt className="sr-only">{stat.label}</dt>
               <dd className="font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
                 {stat.value}
@@ -154,6 +167,7 @@ export default function Hero() {
             </div>
           ))}
         </motion.dl>
+        )}
       </div>
     </section>
   )
