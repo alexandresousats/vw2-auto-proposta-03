@@ -145,6 +145,8 @@ O site lê `VITE_API_URL` (padrão `http://localhost:8000`). As respostas já v�
 
 Em produção, defina `APP_ENV=production`, `APP_DEBUG=false`, `CORS_ALLOWED_ORIGINS` com o domínio do site e troque a `PROPOSAL_ACCESS_PASSWORD`.
 
+Para publicar na hospedagem compartilhada da Hostinger (sem SSH), siga o [DEPLOY-HOSTINGER.md](DEPLOY-HOSTINGER.md): `npm run package:hostinger -- https://seudominio.com.br` gera um ZIP pronto para enviar.
+
 ## Textos-modelo
 
 Modelos em Markdown para cases, projetos e propostas ficam em [`content/`](content/README.md), prontos para colar no editor do admin.

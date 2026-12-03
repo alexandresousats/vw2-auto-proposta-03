@@ -12,7 +12,7 @@ Route::get('cases', [ContentController::class, 'cases']);
 Route::get('audiences', [ContentController::class, 'audiences']);
 Route::get('testimonials', [ContentController::class, 'testimonials']);
 Route::get('globals/{slug}', [ContentController::class, 'global'])
-    ->whereIn('slug', ['hero', 'trust-bar', 'video-section', 'home-page']);
+    ->whereIn('slug', ['hero', 'trust-bar', 'video-section', 'home-page', 'analytics', 'legal', 'footer']);
 
 // Propostas: o site cria, o cliente abre/responde pelo link com senha.
 Route::post('proposals', [ProposalController::class, 'store'])->middleware('throttle:10,1');

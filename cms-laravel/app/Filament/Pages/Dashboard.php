@@ -15,12 +15,12 @@ class Dashboard extends BaseDashboard
         $greeting = $hour < 12 ? 'Bom dia' : ($hour < 18 ? 'Boa tarde' : 'Boa noite');
         $name = strtok((string) Auth::user()?->name, ' ') ?: '';
 
-        return trim("{$greeting}, {$name}").'!';
+        return trim("{$greeting}, {$name}");
     }
 
     public function getSubheading(): ?string
     {
-        return 'Resumo do site e das propostas da Nexo Studio.';
+        return 'Propostas e conteúdo da VW2 Digital.';
     }
 
     public function getColumns(): int | array

@@ -57,6 +57,12 @@ export const cms = {
 
   getVideoSection: () => get('/globals/video-section'),
 
+  getAnalytics: () => get('/globals/analytics'),
+
+  getLegal: () => get('/globals/legal'),
+
+  getFooter: () => get('/globals/footer'),
+
   async createProposal(payload) {
     return api('/proposals', {
       method: 'POST',

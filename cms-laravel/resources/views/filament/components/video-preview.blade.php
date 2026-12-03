@@ -24,9 +24,9 @@
 @elseif ($mp4)
     <video src="{{ $mp4 }}" class="aspect-video w-full rounded-lg bg-black" controls muted></video>
 @elseif (filled($url ?? null))
-    <p class="text-sm text-warning-600">Não reconheci este link como YouTube, Vimeo ou .mp4.</p>
+    <p class="text-sm text-(--nx-muted)">Não reconheci este link como YouTube, Vimeo ou .mp4.</p>
 @else
-    <div class="flex aspect-video items-center justify-center rounded-lg border-2 border-dashed border-gray-200 text-sm text-gray-400 dark:border-white/10">
+    <div class="flex aspect-video items-center justify-center rounded-lg border border-dashed border-(--nx-line) text-sm text-(--nx-faint)">
         A pré-visualização do vídeo aparece aqui.
     </div>
 @endif

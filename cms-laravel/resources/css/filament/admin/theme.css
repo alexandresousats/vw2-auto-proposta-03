@@ -5,211 +5,548 @@
 @source '../../../../resources/views/filament/**/*';
 
 /* ------------------------------------------------------------------
- * Nexo CMS — tema do admin
- * Valores do site (src/index.css): Inter, ink #0a0a0a, roxo #8b5cf6.
+ * VW2 Digital — admin
+ *
+ * Monocromático. Tinta, papel e uma linha fina. Nada de sombra,
+ * gradiente ou cartão sobre cartão: o espaço separa as coisas.
+ * A única cor: setas de tendência (--nx-up / --nx-down) e as
+ * linhas dos gráficos (definidas nos widgets).
  * ------------------------------------------------------------------ */
 @theme {
-    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-serif: 'Instrument Serif', Georgia, serif;
 }
 
 :root {
     --nx-ink: #0a0a0a;
-    --nx-line: #e8e8e8;
-    --nx-surface: #fafafa;
+    --nx-muted: #737373;
+    --nx-faint: #a3a3a3;
+    --nx-line: #ececec;
+    --nx-paper: #ffffff;
+    --nx-up: #16a34a;
+    --nx-down: #dc2626;
 }
 
 .dark {
     --nx-ink: #fafafa;
-    --nx-line: rgb(255 255 255 / 0.1);
-    --nx-surface: rgb(255 255 255 / 0.03);
+    --nx-muted: #a3a3a3;
+    --nx-faint: #737373;
+    --nx-line: rgb(255 255 255 / 0.08);
+    --nx-paper: #0a0a0a;
+    --nx-up: #4ade80;
+    --nx-down: #f87171;
 }
 
-/* ---------------- Barra lateral ---------------- */
+/* ================= Base ================= */
+body,
+.fi-body {
+    @apply bg-white dark:bg-neutral-950;
+}
+
+::selection {
+    @apply bg-neutral-950 text-white dark:bg-white dark:text-neutral-950;
+}
+
+/* ================= Sidebar ================= */
+.fi-sidebar {
+    @apply bg-white dark:bg-neutral-950;
+}
+
 @media (min-width: 64rem) {
     .fi-sidebar {
-        @apply border-e border-gray-950/5 bg-white dark:border-white/10 dark:bg-gray-900;
+        @apply border-e border-(--nx-line);
     }
 }
 
-/* Topo da sidebar: logo + botão de recolher, depois a busca */
 .fi-sidebar-header {
-    @apply h-14 px-4;
-}
-
-.fi-sidebar-header .fi-logo {
-    @apply ms-1;
+    @apply h-20 px-8;
 }
 
 .fi-sidebar-header-controls {
-    @apply px-3 after:hidden;
+    @apply px-6 pb-2 after:hidden;
 }
 
 .fi-sidebar-header-controls .fi-input-wrp {
-    @apply h-9 bg-gray-50 shadow-none ring-gray-950/5 dark:bg-white/5;
+    @apply h-9 bg-transparent ring-(--nx-line);
 }
 
 .fi-sidebar-nav {
-    @apply gap-y-4 px-3 py-4;
-    scrollbar-width: thin;
-    scrollbar-color: rgb(0 0 0 / 0.12) transparent;
-}
-
-.dark .fi-sidebar-nav {
-    scrollbar-color: rgb(255 255 255 / 0.15) transparent;
+    @apply gap-y-8 px-6 py-6;
+    scrollbar-width: none;
 }
 
 .fi-sidebar-nav-groups {
-    @apply mx-0 gap-y-4;
+    @apply mx-0 gap-y-8;
 }
 
-/* Rótulo do grupo: pequeno, em caixa alta, discreto */
+/* Sem ícones na navegação: só texto. */
+.fi-sidebar-item-btn > .fi-icon,
+.fi-sidebar-group-btn > .fi-icon {
+    @apply hidden;
+}
+
 .fi-sidebar-group-btn {
-    @apply px-3 py-0;
+    @apply px-2 pb-2;
 }
 
 .fi-sidebar-group-label {
-    @apply text-[11px] leading-5 font-semibold tracking-[0.08em] text-gray-400 uppercase dark:text-gray-500;
+    @apply text-xs font-normal text-(--nx-faint);
 }
 
 .fi-sidebar-group-collapse-btn {
-    @apply opacity-0 transition group-hover:opacity-100;
+    @apply text-(--nx-faint);
 }
 
-.fi-sidebar-group:hover .fi-sidebar-group-collapse-btn,
-.fi-sidebar-group.fi-collapsed .fi-sidebar-group-collapse-btn {
-    @apply opacity-100;
-}
-
-.fi-sidebar-group {
-    @apply gap-y-0.5;
-}
-
+.fi-sidebar-group,
 .fi-sidebar-group-items {
-    @apply gap-y-px;
+    @apply gap-y-0;
 }
 
-/* Itens */
 .fi-sidebar-item-btn {
-    @apply px-3 py-1.5 transition duration-150;
-}
-
-.fi-sidebar-item-btn > .fi-icon {
-    @apply transition duration-150;
-}
-
-.fi-sidebar-item.fi-sidebar-item-has-url > .fi-sidebar-item-btn {
-    @apply hover:bg-gray-950/[0.04] focus-visible:bg-gray-950/[0.04] dark:hover:bg-white/5 dark:focus-visible:bg-white/5;
-}
-
-.fi-sidebar-item.fi-sidebar-item-has-url > .fi-sidebar-item-btn:hover > .fi-icon {
-    @apply text-gray-600 dark:text-gray-300;
+    @apply rounded-md px-2 py-1.5;
 }
 
 .fi-sidebar-item-label {
-    @apply text-gray-600 dark:text-gray-300;
+    @apply text-sm font-normal text-(--nx-muted) transition-colors;
 }
 
-/* Item ativo: fundo roxo claro + barra de destaque à esquerda */
+.fi-sidebar-item.fi-sidebar-item-has-url > .fi-sidebar-item-btn {
+    @apply hover:bg-transparent focus-visible:bg-transparent dark:hover:bg-transparent dark:focus-visible:bg-transparent;
+}
+
+.fi-sidebar-item.fi-sidebar-item-has-url > .fi-sidebar-item-btn:hover > .fi-sidebar-item-label {
+    @apply text-(--nx-ink);
+}
+
 .fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
-    @apply bg-primary-50 hover:bg-primary-50 dark:bg-primary-400/10 dark:hover:bg-primary-400/10;
+    @apply bg-transparent dark:bg-transparent;
 }
 
-.fi-sidebar-item.fi-active > .fi-sidebar-item-btn::before {
-    content: '';
-    @apply absolute start-0 top-1.5 bottom-1.5 w-[3px] rounded-full bg-primary-500;
+.fi-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-sidebar-item-label,
+.dark .fi-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-sidebar-item-label {
+    @apply font-medium text-(--nx-ink);
 }
 
-.fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-sidebar-item-label {
-    @apply font-semibold text-primary-700 dark:text-primary-300;
+.fi-sidebar-item .fi-badge {
+    @apply bg-transparent px-0 text-(--nx-faint) ring-0;
 }
 
-.fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-icon {
-    @apply text-primary-600 dark:text-primary-400;
-}
-
-/* Recolhida: ícones centralizados, sem barra */
-.fi-sidebar:not(.fi-sidebar-open) .fi-sidebar-item.fi-active > .fi-sidebar-item-btn::before {
-    @apply hidden;
-}
-
-.fi-sidebar:not(.fi-sidebar-open) .fi-sidebar-group-btn {
-    @apply hidden;
-}
-
-/* Rodapé: cartão do site e, por último, o usuário */
+/* Rodapé: link do site, depois o usuário */
 .nx-sidebar-foot {
     order: 1;
+    @apply shrink-0 px-8 py-4;
 }
 
 .fi-sidebar-footer {
     order: 2;
-    @apply mx-0 mb-0 gap-y-0 border-t border-gray-950/5 px-3 py-2 dark:border-white/10;
+    @apply mx-0 mb-0 gap-y-0 border-t border-(--nx-line) px-6 py-4;
 }
 
 .fi-sidebar-footer .fi-user-menu-trigger {
-    @apply w-full rounded-lg px-2 py-1.5 transition hover:bg-gray-950/[0.04] dark:hover:bg-white/5;
+    @apply w-full rounded-md px-2 py-1.5;
 }
 
-.fi-sidebar:not(.fi-sidebar-open) .fi-sidebar-footer {
-    @apply px-2;
+/* ================= Página ================= */
+.fi-main {
+    @apply lg:px-10 xl:px-12;
 }
 
-/* Rodapé (render hook: fica direto dentro da sidebar) */
-.nx-sidebar-foot {
-    @apply shrink-0 border-t border-gray-950/5 px-3 py-3 dark:border-white/10;
+.fi-page-header-main-ctn {
+    @apply gap-y-12 py-12 md:py-16;
 }
 
-.nx-sidebar-foot.is-collapsed {
-    @apply px-2 py-2;
+.fi-page-content {
+    @apply gap-y-12;
 }
 
-.nx-sidebar-card {
-    @apply relative flex items-center gap-3 overflow-hidden rounded-lg py-2 ps-3 pe-2 ring-1 ring-primary-200/60 dark:ring-primary-400/20;
-    background:
-        radial-gradient(12rem 8rem at 100% 0%, rgb(139 92 246 / 0.16), transparent 70%),
-        radial-gradient(10rem 8rem at 0% 100%, rgb(79 110 247 / 0.12), transparent 70%);
+.fi-header {
+    @apply gap-6;
 }
 
-.nx-sidebar-card__dot {
-    @apply relative flex h-2 w-2;
+.fi-header-heading {
+    @apply text-2xl font-medium tracking-tight text-(--nx-ink) sm:text-[1.75rem];
 }
 
-.nx-sidebar-card__dot::before {
-    content: '';
-    @apply absolute inline-flex h-full w-full animate-ping rounded-full bg-success-400 opacity-60;
+.fi-header-subheading {
+    @apply mt-2 max-w-2xl text-sm text-(--nx-muted);
 }
 
-.nx-sidebar-card__dot::after {
-    content: '';
-    @apply relative inline-flex h-2 w-2 rounded-full bg-success-500;
+.fi-breadcrumbs {
+    @apply text-xs;
 }
 
-.nx-sidebar-mini {
-    @apply flex h-9 w-full items-center justify-center rounded-lg text-gray-400 transition hover:bg-gray-950/[0.04] hover:text-primary-600 dark:hover:bg-white/5;
+/* ================= Superfícies: só uma linha fina ================= */
+.fi-section:not(.fi-section-not-contained),
+.fi-ta-ctn,
+.fi-wi-stats-overview-stat,
+.fi-fo-repeater-item,
+.fi-fo-builder-item,
+.fi-in-repeatable-item {
+    @apply shadow-none ring-1 ring-(--nx-line) dark:bg-transparent;
 }
 
-/* Login com o gradiente de destaque do site */
+.fi-section:not(.fi-section-not-contained) {
+    @apply rounded-xl;
+}
+
+.fi-section-header-heading {
+    @apply text-sm font-medium text-(--nx-ink);
+}
+
+.fi-section-header-description {
+    @apply text-sm text-(--nx-muted);
+}
+
+.fi-section-header > .fi-icon {
+    @apply hidden;
+}
+
+.fi-section:not(.fi-section-not-contained):not(.fi-aside) > .fi-section-header {
+    @apply px-8 pt-8;
+}
+
+.fi-section:not(.fi-section-not-contained):not(.fi-divided) > .fi-section-content-ctn > .fi-section-content {
+    @apply p-8;
+}
+
+.fi-section:not(.fi-section-not-contained) > .fi-section-content-ctn {
+    @apply border-(--nx-line);
+}
+
+.fi-section-footer {
+    @apply border-(--nx-line) px-8;
+}
+
+/* ================= Tabela ================= */
+.fi-ta-ctn {
+    @apply rounded-xl;
+}
+
+.fi-ta-header-toolbar {
+    @apply border-(--nx-line) px-6 py-4;
+}
+
+.fi-ta-header-cell {
+    @apply bg-transparent py-3 text-xs font-normal text-(--nx-faint) dark:bg-transparent;
+}
+
+.fi-ta-header-cell-label {
+    @apply font-normal;
+}
+
+.fi-ta-table > thead > tr {
+    @apply bg-transparent dark:bg-transparent;
+}
+
+.fi-ta-table,
+.fi-ta-table > thead,
+.fi-ta-table > tbody {
+    @apply divide-(--nx-line);
+}
+
+.fi-ta-row {
+    @apply transition-colors;
+}
+
+.fi-ta-row.fi-clickable:hover,
+.fi-ta-row:hover {
+    @apply bg-neutral-50 dark:bg-white/[0.02];
+}
+
+.fi-ta-cell {
+    @apply py-1;
+}
+
+.fi-ta-content-ctn,
+.fi-ta-footer,
+.fi-pagination {
+    @apply border-(--nx-line);
+}
+
+.fi-ta-empty-state-icon-bg {
+    @apply bg-transparent dark:bg-transparent;
+}
+
+/* ================= Controles ================= */
+.fi-btn {
+    @apply rounded-full px-4 font-medium;
+}
+
+.fi-btn.fi-size-sm,
+.fi-btn.fi-size-xs {
+    @apply px-3;
+}
+
+.fi-btn:not(.fi-outlined).fi-color-gray,
+.fi-btn.fi-outlined {
+    @apply shadow-none ring-(--nx-line) dark:bg-transparent;
+}
+
+.fi-btn:not(.fi-outlined).fi-color-gray:hover {
+    @apply bg-neutral-50 dark:bg-white/5;
+}
+
+/* Ação destrutiva nunca é a mais forte da tela: contorno, sem preenchimento. */
+.fi-btn.fi-color-danger:not(.fi-outlined):not(.fi-link) {
+    @apply bg-transparent text-(--nx-ink) shadow-none ring-1 ring-(--nx-line) hover:bg-neutral-50 dark:bg-transparent dark:hover:bg-white/5;
+}
+
+.fi-btn.fi-color-danger:not(.fi-outlined):not(.fi-link) > .fi-icon {
+    @apply text-current;
+}
+
+/* No escuro, o botão principal inverte: papel sobre tinta. */
+.dark .fi-btn.fi-color-primary:not(.fi-outlined):not(.fi-link) {
+    @apply bg-white text-neutral-950 hover:bg-neutral-200;
+}
+
+.dark .fi-btn.fi-color-primary:not(.fi-outlined):not(.fi-link) > .fi-icon {
+    @apply text-neutral-950;
+}
+
+.fi-input-wrp {
+    @apply shadow-none ring-(--nx-line);
+}
+
+.fi-input-wrp:not(.fi-disabled):focus-within {
+    @apply ring-1 ring-neutral-950 dark:ring-white;
+}
+
+.fi-fo-field-label-content {
+    @apply font-normal text-(--nx-ink);
+}
+
+.fi-fo-field-wrp-helper-text,
+.fi-fo-field-wrp-hint {
+    @apply text-(--nx-muted);
+}
+
+.fi-fo-field-wrp-error-message {
+    @apply font-medium text-(--nx-ink);
+}
+
+.fi-badge {
+    @apply rounded-full bg-neutral-100 px-2 font-normal text-neutral-700 ring-0 dark:bg-white/10 dark:text-neutral-300;
+}
+
+.fi-badge > .fi-icon {
+    @apply text-current opacity-60;
+}
+
+.fi-tabs {
+    @apply gap-x-6 bg-transparent p-0 shadow-none ring-0 dark:bg-transparent;
+}
+
+.fi-tabs:not(.fi-vertical) {
+    @apply border-b border-(--nx-line);
+}
+
+.fi-tabs-item {
+    @apply rounded-none px-0 py-3 hover:bg-transparent focus-visible:bg-transparent dark:hover:bg-transparent;
+}
+
+.fi-tabs-item .fi-tabs-item-label {
+    @apply font-normal text-(--nx-muted);
+}
+
+.fi-tabs-item.fi-active {
+    @apply bg-transparent shadow-[inset_0_-1px_0_var(--nx-ink)] dark:bg-transparent;
+}
+
+.fi-tabs-item.fi-active .fi-tabs-item-label {
+    @apply text-(--nx-ink);
+}
+
+.fi-tabs-item .fi-icon,
+.fi-tabs-item.fi-active .fi-icon {
+    @apply text-(--nx-faint);
+}
+
+.fi-tabs-item .fi-badge {
+    @apply bg-transparent px-0 text-(--nx-faint);
+}
+
+.fi-modal-window,
+.fi-dropdown-panel {
+    @apply shadow-[0_24px_48px_-24px_rgb(0_0_0/0.18)] ring-(--nx-line);
+}
+
+.fi-modal-window {
+    @apply rounded-2xl;
+}
+
+.fi-no-notification {
+    @apply shadow-[0_24px_48px_-24px_rgb(0_0_0/0.18)] ring-(--nx-line);
+}
+
+/* ================= Widgets ================= */
+.fi-wi-widget > .fi-section,
+.fi-wi-chart > .fi-section {
+    @apply ring-0;
+}
+
+.fi-wi-chart .fi-section:not(.fi-section-not-contained) > .fi-section-header,
+.fi-wi-widget .fi-section:not(.fi-section-not-contained) > .fi-section-header {
+    @apply px-0 pt-0;
+}
+
+.fi-wi-chart .fi-section:not(.fi-section-not-contained):not(.fi-divided) > .fi-section-content-ctn > .fi-section-content,
+.fi-wi-widget .fi-section:not(.fi-section-not-contained):not(.fi-divided) > .fi-section-content-ctn > .fi-section-content {
+    @apply px-0 pb-0;
+}
+
+.fi-wi-widget .fi-section:not(.fi-section-not-contained) > .fi-section-content-ctn {
+    @apply border-t-0;
+}
+
+/* Números do painel */
+.nx-stats {
+    @apply grid grid-cols-2 gap-x-8 gap-y-10 border-y border-(--nx-line) py-10 lg:grid-cols-4;
+}
+
+.nx-stat {
+    @apply flex min-w-0 flex-col gap-3;
+}
+
+.nx-stat__label {
+    @apply text-xs text-(--nx-muted);
+}
+
+.nx-stat__value {
+    @apply text-4xl font-medium tracking-tight text-(--nx-ink) tabular-nums;
+}
+
+.nx-stat__note {
+    @apply flex items-center gap-1.5 text-xs text-(--nx-faint);
+}
+
+.nx-trend {
+    @apply inline-flex items-center gap-0.5 font-medium tabular-nums;
+}
+
+.nx-trend--up {
+    color: var(--nx-up);
+}
+
+.nx-trend--down {
+    color: var(--nx-down);
+}
+
+.nx-trend--flat {
+    color: var(--nx-faint);
+}
+
+.nx-spark {
+    @apply mt-1 h-8 w-full max-w-40 overflow-visible;
+}
+
+.nx-spark path {
+    fill: none;
+    stroke: #8b5cf6;
+    stroke-width: 1.25;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+}
+
+/* Lista de atalhos */
+.nx-links {
+    @apply flex flex-col divide-y divide-(--nx-line) border-y border-(--nx-line);
+}
+
+.nx-links a {
+    @apply flex items-center justify-between gap-4 py-3.5 text-sm text-(--nx-ink) transition-colors hover:text-(--nx-muted);
+}
+
+.nx-links a .fi-icon {
+    @apply h-4 w-4 text-(--nx-faint) transition-transform;
+}
+
+.nx-links a:hover .fi-icon {
+    @apply translate-x-0.5;
+}
+
+.nx-eyebrow {
+    @apply mb-6 text-sm font-medium text-(--nx-ink);
+}
+
+/* Rankings da página Analytics: mesma régua da lista de atalhos, com barra neutra de fundo */
+.nx-rank-head {
+    @apply flex items-baseline justify-between gap-4;
+}
+
+.nx-rank-head__metric {
+    @apply text-xs text-(--nx-faint);
+}
+
+.nx-rank {
+    @apply flex flex-col divide-y divide-(--nx-line) border-y border-(--nx-line);
+}
+
+.nx-rank__row {
+    @apply relative flex items-center justify-between gap-4 py-3.5 text-sm;
+}
+
+.nx-rank__bar {
+    @apply absolute inset-y-1.5 left-0 rounded-sm bg-neutral-100 dark:bg-white/5;
+}
+
+.nx-rank__label {
+    @apply relative min-w-0 truncate pl-2 text-(--nx-ink);
+}
+
+.nx-rank__value {
+    @apply relative shrink-0 pr-2 text-(--nx-muted) tabular-nums;
+}
+
+/* Estado vazio / configuração */
+.nx-empty {
+    @apply flex flex-col items-start gap-4 border-y border-(--nx-line) py-10;
+}
+
+.nx-empty .nx-eyebrow {
+    @apply mb-0;
+}
+
+.nx-empty__text {
+    @apply max-w-2xl text-sm text-(--nx-muted);
+}
+
+.nx-steps {
+    @apply flex max-w-2xl list-decimal flex-col gap-2 pl-5 text-sm text-(--nx-muted) marker:text-(--nx-faint);
+}
+
+.nx-steps strong {
+    @apply font-medium text-(--nx-ink);
+}
+
+/* ================= Login ================= */
 .fi-simple-layout {
-    background:
-        radial-gradient(60rem 40rem at 10% -10%, rgb(139 92 246 / 0.14), transparent 60%),
-        radial-gradient(50rem 40rem at 110% 110%, rgb(79 110 247 / 0.12), transparent 60%);
+    @apply bg-white dark:bg-neutral-950;
 }
 
 .fi-simple-main {
-    @apply shadow-xl ring-1 ring-gray-950/5 dark:ring-white/10;
+    @apply bg-transparent px-6 py-12 shadow-none ring-0 sm:px-0 dark:bg-transparent;
 }
 
-/* ---------------- Editor Markdown ---------------- */
+.fi-simple-header-heading {
+    @apply text-2xl font-medium tracking-tight;
+}
+
+.fi-simple-header .fi-logo {
+    @apply mb-10;
+}
+
+/* ================= Editor Markdown ================= */
 .nx-md {
-    @apply overflow-hidden rounded-lg bg-white ring-1 ring-gray-950/10 transition dark:bg-white/5 dark:ring-white/20;
+    @apply overflow-hidden rounded-lg ring-1 ring-(--nx-line) transition;
 }
 
 .nx-md--focus {
-    @apply ring-2 ring-primary-600 dark:ring-primary-500;
+    @apply ring-neutral-950 dark:ring-white;
 }
 
 .nx-md__toolbar {
-    @apply flex flex-wrap items-center gap-1 border-b border-gray-950/5 bg-gray-50 px-2 py-1.5 dark:border-white/10 dark:bg-white/5;
+    @apply flex flex-wrap items-center gap-1 border-b border-(--nx-line) px-2 py-1.5;
 }
 
 .nx-md__group {
@@ -217,15 +554,15 @@
 }
 
 .nx-md__sep {
-    @apply mx-1 h-5 w-px bg-gray-950/10 dark:bg-white/10;
+    @apply mx-1 h-4 w-px bg-(--nx-line);
 }
 
 .nx-md__btn {
-    @apply inline-flex h-7 min-w-7 items-center justify-center rounded-md px-1.5 text-sm text-gray-700 transition hover:bg-white hover:text-gray-950 hover:shadow-sm disabled:opacity-50 dark:text-gray-300 dark:hover:bg-white/10 dark:hover:text-white;
+    @apply inline-flex h-7 min-w-7 items-center justify-center rounded-md px-1.5 text-sm text-(--nx-muted) transition hover:bg-neutral-100 hover:text-(--nx-ink) disabled:opacity-50 dark:hover:bg-white/10;
 }
 
 .nx-md__color {
-    @apply relative inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md hover:bg-white dark:hover:bg-white/10;
+    @apply relative inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md hover:bg-neutral-100 dark:hover:bg-white/10;
 }
 
 .nx-md__color input {
@@ -233,27 +570,27 @@
 }
 
 .nx-md__swatch {
-    @apply h-4 w-4 rounded-full ring-1 ring-gray-950/20 dark:ring-white/30;
+    @apply h-3.5 w-3.5 rounded-full ring-1 ring-neutral-950/20 dark:ring-white/30;
 }
 
 .nx-md__size {
-    @apply flex items-center gap-1 text-xs text-gray-500;
+    @apply flex items-center gap-1 text-xs text-(--nx-muted);
 }
 
 .nx-md__size input {
-    @apply h-7 w-14 rounded-md border-0 bg-white px-2 text-xs text-gray-950 ring-1 ring-gray-950/10 focus:ring-2 focus:ring-primary-600 dark:bg-white/5 dark:text-white dark:ring-white/20;
+    @apply h-7 w-14 rounded-md border-0 bg-transparent px-2 text-xs text-(--nx-ink) ring-1 ring-(--nx-line) focus:ring-neutral-950 dark:focus:ring-white;
 }
 
 .nx-md__modes {
-    @apply ms-auto flex rounded-md bg-gray-950/5 p-0.5 text-xs dark:bg-white/10;
+    @apply ms-auto flex gap-3 text-xs;
 }
 
 .nx-md__modes button {
-    @apply rounded px-2 py-1 font-medium text-gray-500 transition hover:text-gray-950 dark:text-gray-400 dark:hover:text-white;
+    @apply py-1 text-(--nx-faint) transition hover:text-(--nx-ink);
 }
 
 .nx-md__modes button.is-active {
-    @apply bg-white text-gray-950 shadow-sm dark:bg-gray-900 dark:text-white;
+    @apply text-(--nx-ink) underline underline-offset-4;
 }
 
 .nx-md__panes {
@@ -265,20 +602,20 @@
 }
 
 .nx-md--split .nx-md__preview {
-    @apply border-t border-gray-950/5 md:border-t-0 md:border-s dark:border-white/10;
+    @apply border-t border-(--nx-line) md:border-t-0 md:border-s;
 }
 
 .nx-md__input {
-    @apply block w-full resize-y border-0 bg-transparent px-3 py-2.5 font-mono text-[13px] leading-6 text-gray-950 placeholder:text-gray-400 focus:ring-0 dark:text-white;
+    @apply block w-full resize-y border-0 bg-transparent px-4 py-3 font-mono text-[13px] leading-6 text-(--nx-ink) placeholder:text-(--nx-faint) focus:ring-0;
 }
 
 .nx-md__footer {
-    @apply flex flex-wrap items-center justify-between gap-2 border-t border-gray-950/5 px-3 py-1.5 text-[11px] text-gray-400 dark:border-white/10;
+    @apply flex flex-wrap items-center justify-between gap-2 border-t border-(--nx-line) px-4 py-2 text-[11px] text-(--nx-faint);
 }
 
 /* Pré-visualização, espelhando .markdown-body do site */
 .markdown-preview {
-    @apply overflow-auto px-4 py-3 text-sm leading-relaxed text-gray-800 dark:text-gray-200;
+    @apply overflow-auto px-4 py-3 text-sm leading-relaxed text-neutral-800 dark:text-neutral-200;
 }
 
 .markdown-preview > * + * {
@@ -286,15 +623,15 @@
 }
 
 .markdown-preview h1 {
-    @apply text-2xl font-bold tracking-tight text-gray-950 dark:text-white;
+    @apply text-2xl font-medium tracking-tight text-(--nx-ink);
 }
 
 .markdown-preview h2 {
-    @apply text-xl font-bold tracking-tight text-gray-950 dark:text-white;
+    @apply text-xl font-medium tracking-tight text-(--nx-ink);
 }
 
 .markdown-preview h3 {
-    @apply text-base font-semibold text-gray-950 dark:text-white;
+    @apply text-base font-medium text-(--nx-ink);
 }
 
 .markdown-preview em {
@@ -302,7 +639,7 @@
 }
 
 .markdown-preview strong {
-    @apply font-semibold text-gray-950 dark:text-white;
+    @apply font-semibold text-(--nx-ink);
 }
 
 .markdown-preview ul {
@@ -310,23 +647,23 @@
 }
 
 .markdown-preview blockquote {
-    @apply border-s-2 border-gray-300 ps-3 text-gray-500;
+    @apply border-s border-neutral-300 ps-3 text-(--nx-muted);
 }
 
 .markdown-preview code {
-    @apply rounded bg-gray-100 px-1 py-0.5 font-mono text-[0.85em] dark:bg-white/10;
+    @apply rounded bg-neutral-100 px-1 py-0.5 font-mono text-[0.85em] dark:bg-white/10;
 }
 
 .markdown-preview a {
-    @apply text-primary-600 underline underline-offset-2;
+    @apply text-(--nx-ink) underline underline-offset-2;
 }
 
 .markdown-preview .is-empty {
-    @apply text-gray-400 italic;
+    @apply text-(--nx-faint) italic;
 }
 
 .markdown-preview.is-dark {
-    @apply bg-gray-950 text-white/80;
+    @apply bg-neutral-950 text-white/80;
 }
 
 .markdown-preview.is-dark strong,
@@ -336,23 +673,23 @@
     @apply text-white;
 }
 
-/* ---------------- Quadro de propostas (kanban) ---------------- */
+/* ================= Quadro de propostas ================= */
 .nx-board {
-    @apply flex snap-x gap-4 overflow-x-auto pb-4;
+    @apply flex snap-x gap-8 overflow-x-auto pb-6;
 }
 
 .nx-col {
-    @apply flex w-72 shrink-0 snap-start flex-col rounded-xl bg-gray-100/70 ring-1 ring-gray-950/5 transition dark:bg-white/5 dark:ring-white/10;
+    @apply flex w-72 shrink-0 snap-start flex-col rounded-xl transition;
 }
 
 .nx-col.is-over {
-    @apply bg-primary-50 ring-2 ring-primary-500 dark:bg-primary-500/10;
+    @apply bg-neutral-50 ring-1 ring-neutral-950 dark:bg-white/[0.03] dark:ring-white;
 }
 
 .nx-card {
-    @apply cursor-grab rounded-lg bg-white p-3 shadow-sm ring-1 ring-gray-950/5 transition hover:shadow-md hover:ring-gray-950/10 active:cursor-grabbing dark:bg-gray-900 dark:ring-white/10;
+    @apply cursor-grab rounded-lg bg-white p-4 ring-1 ring-(--nx-line) transition hover:ring-neutral-300 active:cursor-grabbing dark:bg-transparent dark:hover:ring-white/20;
 }
 
 .nx-card.is-dragging {
-    @apply rotate-1 opacity-50;
+    @apply opacity-40;
 }

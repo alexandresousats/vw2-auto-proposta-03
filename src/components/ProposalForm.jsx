@@ -1,9 +1,11 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { CheckCircle2, Loader2, AlertCircle } from 'lucide-react'
 import { useProposalStore } from '../store/proposalStore'
 import { useServices } from '../hooks/useServices'
 import { cms } from '../lib/cms'
+import { trackEvent } from '../lib/analytics'
 
 const initialForm = {
   fullName: '',
@@ -98,6 +100,11 @@ export default function ProposalForm() {
         message: form.message || undefined,
         services: servicesPayload,
         status: 'nova',
+      })
+      trackEvent('generate_lead', {
+        lead_source: 'proposta_site',
+        services: servicesPayload.map((s) => s.title).join(', '),
+        services_count: servicesPayload.length,
       })
       setStatus('success')
       setForm(initialForm)
@@ -245,6 +252,16 @@ export default function ProposalForm() {
           'Enviar e receber proposta'
         )}
       </button>
+
+      {/* Aviso de tratamento (LGPD, art. 9º): base legal é o pedido de proposta, não consentimento. */}
+      <p className="mt-4 max-w-xl text-xs leading-relaxed text-white/45">
+        Usamos seus dados só para preparar e conversar sobre a proposta. Veja como tratamos e
+        protegemos seus dados na{' '}
+        <Link to="/privacidade" className="underline underline-offset-2 transition hover:text-white">
+          Política de Privacidade
+        </Link>
+        .
+      </p>
     </form>
   )
 }

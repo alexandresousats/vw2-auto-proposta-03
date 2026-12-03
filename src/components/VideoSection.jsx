@@ -1,9 +1,12 @@
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
+import { Play } from 'lucide-react'
 import { cms } from '../lib/cms'
+import { saveConsent, useConsent } from '../lib/consent'
 
 export default function VideoSection() {
   const [videoUrl, setVideoUrl] = useState('')
+  const { consent } = useConsent()
 
   useEffect(() => {
     let active = true
@@ -51,7 +54,24 @@ export default function VideoSection() {
             />
           )}
 
-          {videoUrl && !isDirectVideo && embedUrl && (
+          {/* YouTube/Vimeo gravam cookies: só carregam com consentimento para mídia (LGPD). */}
+          {videoUrl && !isDirectVideo && embedUrl && !consent?.media && (
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-[radial-gradient(ellipse_at_70%_30%,rgba(124,58,237,0.35),transparent_55%),radial-gradient(ellipse_at_30%_70%,rgba(8,145,178,0.3),transparent_50%)] p-6 text-center">
+              <button
+                type="button"
+                onClick={() => saveConsent({ analytics: Boolean(consent?.analytics), media: true })}
+                aria-label="Permitir vídeos e assistir"
+                className="inline-flex h-16 w-16 cursor-pointer items-center justify-center rounded-full bg-white text-night shadow-xl shadow-black/40 transition hover:scale-105"
+              >
+                <Play size={24} className="ml-1" fill="currentColor" />
+              </button>
+              <p className="max-w-sm text-sm text-white/70">
+                Este vídeo vem do {embedUrl.includes('vimeo') ? 'Vimeo' : 'YouTube'}, que grava cookies próprios. Clique para permitir vídeos incorporados e assistir.
+              </p>
+            </div>
+          )}
+
+          {videoUrl && !isDirectVideo && embedUrl && consent?.media && (
             <iframe
               title="Vídeo VW2 Digital"
               src={withAutoplay(embedUrl)}
